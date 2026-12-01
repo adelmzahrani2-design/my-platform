@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123e34">
+<meta name="description" content="Family Care — a synthetic, non-clinical interactive prototype exploring human-centred continuous family care.">
+<title>Family Care | رعاية تواصل الحياة</title>
+<style>
+/* CARE UI 0.3 — Arabic-first healthcare design system, no third-party assets. */
+:root{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;color-scheme:light;--ink:#21372f;--forest:#174d41;--forest-deep:#113b33;--forest-hover:#225d50;--forest-light:#dcebe2;--sage:#b2cbbf;--cream:#f7f6f1;--paper:#fffcf8;--back:#f4f3ed;--line:#e4e9e0;--muted:#687871;--muted2:#8b9991;--amber:#9a6b20;--amber-soft:#fbf3e2;--red:#b64e46;--red-soft:#fff0ed;--blue:#3d7076;--shadow:0 15px 45px rgba(28,64,44,.06);--r:16px;--motion:160ms ease}
+html[data-theme=dark]{color-scheme:dark;--ink:#e9efe9;--forest:#9ed3b4;--forest-deep:#183e33;--forest-hover:#225747;--forest-light:#25463b;--sage:#6d9b84;--cream:#162521;--paper:#1c2e28;--back:#14231f;--line:#345047;--muted:#a5b7ae;--muted2:#8fa49a;--amber:#e9b86f;--amber-soft:#423826;--red:#f3a198;--red-soft:#482e2d;--blue:#a0cdd1;--shadow:0 12px 35px rgba(0,0,0,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--back);color:var(--ink);min-width:320px}button,input,select,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}button:disabled{cursor:not-allowed;opacity:.43}svg{flex-shrink:0}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{letter-spacing:-.025em}h1{font-size:clamp(1.55rem,2.8vw,2.45rem);line-height:1.52}h2{font-size:1.3rem;line-height:1.6}h3{font-size:1.05rem;line-height:1.6}p{line-height:1.9}code{font:600 .82rem ui-monospace,Consolas,monospace;unicode-bidi:isolate}::selection{background:#b8d6c3;color:#123e33}:focus-visible{outline:3px solid #d99a40;outline-offset:3px;border-radius:4px}
+.skip{position:fixed;z-index:999;top:-80px;inset-inline-start:24px;background:var(--forest-deep);color:white;padding:12px 18px;border-radius:9px}.skip:focus{top:12px}
+.app-shell{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;min-width:0;height:100vh;background:#123e34;color:#f2f4ec;padding:29px 19px 19px;display:flex;flex-direction:column;gap:18px;box-shadow:inset -1px 0 0 rgba(255,255,255,.03)}html[dir=ltr] .sidebar{box-shadow:inset 1px 0 0 rgba(255,255,255,.03)}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px}.brand-glyph{position:relative;width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(217,238,225,.38);border-radius:12px;color:#f9f9f2;font-family:Georgia,serif;font-size:27px;font-weight:700}.brand-point{position:absolute;width:7px;height:7px;background:#bbd6a7;border-radius:50%;bottom:8px;right:6px}.brand b{font-family:Georgia,'Noto Sans Arabic',sans-serif;font-weight:700;font-size:21px;letter-spacing:-.05em}.brand b span{color:#bad6c2}.brand small{display:block;letter-spacing:.13em;font-size:8px;opacity:.67;font-family:Arial,sans-serif;margin-top:1px}.side-overline,.aside-overline{font:700 .64rem/1.8 Arial,sans-serif;letter-spacing:.18em;color:#9bc4b0;padding:0 11px}.nav-stack{display:grid;gap:5px}.nav-link{display:flex;align-items:center;gap:14px;position:relative;border:0;background:transparent;color:#bcd0c5;text-align:start;width:100%;border-radius:10px;padding:13px 13px;font-weight:600;font-size:.87rem;transition:background var(--motion),color var(--motion)}.nav-link:hover{background:rgba(255,255,255,.075);color:#fff}.nav-link.active{background:#2c5a4c;color:#fff}.nav-link i{position:absolute;inset-inline-end:12px;width:5px;height:5px;border-radius:50%;background:#b9d4bb}.side-fill{flex:1}.side-divider{height:1px;background:rgba(229,242,229,.12);margin:0 11px}.side-note{display:flex;gap:10px;border:1px solid rgba(224,244,227,.13);border-radius:12px;padding:13px 11px;margin-top:5px;background:rgba(255,255,255,.025)}.side-note strong{font-size:.75rem;color:#f3f9f3}.side-note p{font-size:.67rem;line-height:1.8;color:#bbd0c4;margin:4px 0 0}.tiny-lamp{background:#a6d0a6;box-shadow:0 0 0 4px rgba(170,223,183,.12);margin-top:8px;border-radius:50%;width:6px;height:6px;flex:0 0 6px}
+.app-view{min-width:0}.topbar{background:rgba(255,253,249,.82);min-height:75px;padding:12px clamp(20px,4vw,62px);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}html[data-theme=dark] .topbar{background:rgba(28,46,40,.82)}.crumb{display:flex;align-items:center;gap:9px;font-size:.77rem;color:var(--muted)}.crumb strong{color:var(--ink);font-size:.82rem;font-weight:700}.crumb svg{color:var(--muted2)}html[dir=rtl] .crumb svg{transform:rotate(180deg)}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-width:37px;height:37px;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:background var(--motion),transform var(--motion)}.icon-btn:hover{background:var(--forest-light);transform:translateY(-1px)}.role-select{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;height:38px;min-width:143px;max-width:170px;padding:0 9px;font-size:.78rem}.keyboard-hint{font:600 .68rem Arial,sans-serif;color:var(--muted2)}.lang-label{font:700 .73rem Arial,sans-serif}.textsize{font-weight:700;font-family:Georgia,serif}.textsize span{font-size:.66rem;align-self:flex-start}
+.main-content{max-width:1480px;margin:0 auto;padding:clamp(21px,4vw,53px) clamp(20px,4.2vw,62px) 20px;min-height:calc(100vh - 75px)}.page-heading{margin:0 0 30px}.page-heading h1{margin:7px 0 4px;font-weight:750}.page-heading>p{color:var(--muted);font-size:.9rem;max-width:780px;margin:0}.eyebrow{letter-spacing:.21em;font:700 .7rem/1.6 Arial,'Noto Sans Arabic',sans-serif;color:var(--blue);text-transform:uppercase}.section-title{display:flex;justify-content:space-between;align-items:end;margin:27px 0 18px}.section-title span{font:700 .68rem/1.5 Arial,sans-serif;letter-spacing:.18em;color:var(--muted2)}.section-title h2{margin:6px 0 0;font-size:1.25rem}
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:310px}.patient-hero{background:radial-gradient(circle at 80% 52%,rgba(150,206,168,.20),transparent 35%),linear-gradient(120deg,#184c40,#0f382e 88%);color:#f8f8f1;display:grid;grid-template-columns:minmax(0,1fr) 37%;padding:clamp(27px,5vw,58px);align-items:center;gap:10px}.hero-copy{position:relative;z-index:2;max-width:690px}.patient-hero .eyebrow{color:#b4d9bf}.hero h1{font-size:clamp(1.65rem,2.85vw,2.6rem);line-height:1.55;letter-spacing:-.04em;max-width:650px;margin:12px 0}.hero p{font-size:.92rem;max-width:560px;color:#d4e4d8;line-height:2.15;margin:0 0 24px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}.hero-art{position:relative;height:275px;min-width:180px;display:flex;align-items:center;justify-content:center}.orbit{position:absolute;border:1px solid rgba(201,230,205,.19);border-radius:50%;aspect-ratio:1}.orbit.one{width:250px}.orbit.two{width:185px;border-style:dashed;border-color:rgba(220,241,214,.18)}.orbit.three{width:118px;background:rgba(213,239,216,.06)}.hero-art-center{z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;color:#dceadb}.hero-art-center span{font:700 10px/1.7 Arial,sans-serif;text-align:center;letter-spacing:.21em}.hero-index{position:absolute;bottom:18px;inset-inline-end:26px;letter-spacing:.17em;font:.6rem Arial,sans-serif;color:#a3c3ae}.btn{border-radius:10px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;font-size:.81rem;font-weight:750;min-height:41px;line-height:1.65;transition:all var(--motion)}.btn.primary{background:var(--forest);color:var(--paper)}html[data-theme=dark] .btn.primary{color:#14392e}.btn.primary:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}.hero .btn.primary{background:#eaf1e7;color:#163c31}.hero .btn.primary:hover{background:#fff}.btn.secondary{border-color:#a9c4b6;background:transparent;color:var(--forest)}.btn.secondary:hover:not(:disabled){background:var(--forest-light)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.ghost:hover{background:var(--forest-light)}.btn.danger{background:var(--red-soft);border-color:rgba(182,78,70,.15);color:var(--red)}.btn.danger:hover{border-color:var(--red)}.btn.subtle-light{background:rgba(255,255,255,.09);border:1px solid rgba(221,238,225,.23);color:white}.btn.subtle-light:hover{background:rgba(255,255,255,.2)}.text-link{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--forest);font-weight:750;padding:6px 0;font-size:.82rem}html[dir=rtl] .text-link svg,html[dir=rtl] .hero-actions .btn svg{transform:scaleX(-1)}.text-link:hover{text-decoration:underline}
+.patient-content-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:35px;margin-top:18px}.main-stream,.patient-aside{min-width:0}.feature-action{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;min-height:190px}.feature-rail{flex:0 0 5px;background:var(--forest)}.feature-main{padding:23px 26px;flex:1;min-width:0}.feature-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.feature-top svg{color:var(--muted2)}html[dir=rtl] .feature-top svg{transform:scaleX(-1)}.feature-action h2{margin:19px 0 5px;font-size:1.23rem}.feature-action p{font-size:.83rem;color:var(--muted);margin:0 0 21px}.feature-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}.feature-bottom>div{display:flex;align-items:center;gap:6px;color:var(--muted2);font-size:.71rem}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:24px;padding:4px 10px;border:1px solid var(--line);color:var(--muted);font-size:.7rem;font-weight:650;line-height:1.75;white-space:normal}.tag.soft{background:var(--forest-light);border-color:transparent;color:var(--forest)}.tag.success{background:var(--forest-light);color:var(--forest);border-color:rgba(60,130,95,.14)}.tag.warn{background:var(--amber-soft);color:var(--amber);border-color:rgba(160,112,39,.18)}.tag.danger{background:var(--red-soft);color:var(--red);border-color:rgba(160,60,53,.18)}.editorial-links{display:grid;border-top:1px solid var(--line)}.editorial-links button{border:0;border-bottom:1px solid var(--line);background:transparent;display:flex;align-items:center;gap:16px;text-align:start;padding:18px 7px;color:var(--ink);transition:transform var(--motion)}.editorial-links button:hover{transform:translateX(-3px)}html[dir=ltr] .editorial-links button:hover{transform:translateX(3px)}.editorial-links button>span:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}.editorial-links strong{font-size:.88rem}.editorial-links small{font-size:.74rem;color:var(--muted);line-height:1.8}.editorial-icon{width:43px;height:43px;display:grid;place-items:center;background:var(--forest-light);color:var(--forest);border-radius:12px}.editorial-links button>svg{color:var(--muted2)}html[dir=rtl] .editorial-links button>svg{transform:scaleX(-1)}.patient-aside{padding-top:33px}.patient-aside .aside-overline{color:var(--muted2);padding:0 0 17px}.care-team-portrait{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:22px 21px}.portrait-mark{border:1px solid var(--line);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--forest);background:var(--forest-light);margin-bottom:19px}.care-team-portrait h3{font-size:1.1rem;margin:0 0 3px}.care-team-portrait p{color:var(--muted);font-size:.8rem;margin:0}.subtle-separator{display:block;border-top:1px solid var(--line);margin:18px 0}.team-row{display:flex;flex-wrap:wrap;gap:12px}.team-row>span{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.71rem}.aside-callout{display:flex;gap:10px;color:var(--muted);margin-top:20px;padding:13px 4px}.aside-callout p{font-size:.72rem;margin:0}
+.surface{border:1px solid var(--line);border-radius:17px;min-width:0;box-shadow:var(--shadow)}.surface.sheet{background:var(--paper);padding:clamp(20px,2.6vw,30px)}.surface-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:19px}.surface-head h2{font-size:1.13rem;margin:0}.surface-head p{margin:7px 0 0}.split-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.85fr);gap:22px;align-items:start}.accent-surface{padding:29px 26px;background:var(--forest-deep);color:#f5f9f3}.accent-surface .aside-overline{padding:0;color:#b7d6c3;margin-bottom:23px}.accent-surface h3{font-size:1.32rem;margin:18px 0 10px}.accent-surface p{color:#c6ddd0;font-size:.81rem}.accent-surface .btn.secondary{background:#eaf3ea;color:#1a5141}.health-timeline{display:grid}.health-fact{display:grid;grid-template-columns:29px minmax(0,1fr);gap:11px;min-height:130px}.story-track{height:100%;position:relative;display:flex;justify-content:center}.story-track::after{content:"";position:absolute;top:18px;bottom:0;width:1px;background:var(--line)}.health-fact:last-child .story-track::after{display:none}.story-dot{display:block;z-index:1;margin-top:6px;width:10px;height:10px;border:2px solid var(--forest);background:var(--paper);border-radius:50%}.story-dot.conflict{border-color:var(--amber);background:var(--amber-soft)}.fact-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fact-label{font:.67rem Arial,sans-serif;letter-spacing:.12em;color:var(--muted2)}.health-fact h3{font-size:.94rem;margin:9px 0 1px}.health-fact p{font-size:.69rem;color:var(--muted);margin:0}.notice{display:flex;gap:10px;align-items:flex-start;padding:15px;border:1px solid var(--line);background:var(--paper);border-radius:12px;font-size:.82rem}.notice svg{color:var(--blue);margin-top:3px}.notice>div{display:grid;gap:2px}.notice strong{font-size:.82rem}.notice span{color:var(--muted);line-height:1.9}.notice.danger{background:var(--red-soft);border-color:rgba(178,78,70,.17)}.notice.danger svg{color:var(--red)}.notice.success{background:var(--forest-light)}
+.plan-columns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:25px;align-items:start}.plan-narrative{background:var(--paper);padding:clamp(25px,4vw,52px);border:1px solid var(--line);border-radius:18px;min-height:590px}.plan-kicker{display:flex;gap:9px;align-items:center;font:700 .72rem Arial,sans-serif;letter-spacing:.12em;color:var(--forest)}.plan-narrative>h2{font-size:clamp(1.35rem,2.35vw,2.05rem);line-height:1.68;margin:22px 0 10px;max-width:750px}.plan-narrative>h3{font-size:1.22rem;margin:11px 0}.plan-narrative>p{font-size:.86rem;color:var(--muted)}.hairline{height:1px;background:var(--line);margin:25px 0}.plan-small-title{font:.68rem/1.6 Arial,sans-serif;letter-spacing:.15em;color:var(--muted2)}.plan-state-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}.plan-state-row>span:first-child{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:650}.plan-state-row svg{color:var(--forest)}.plan-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.plan-aside{display:grid;gap:18px}.plan-aside .sheet h3{margin:0 0 9px}.plan-aside .sheet p{font-size:.82rem;color:var(--muted)}.form-label{display:block;color:var(--ink);margin:17px 0 6px;font-size:.78rem}.field{width:100%;padding:12px;border-radius:10px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:.79rem;min-height:46px}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.team-profile{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:30px;min-height:330px}.team-initial{width:69px;height:69px;background:var(--forest-light);color:var(--forest);border-radius:20px;display:grid;place-items:center;margin-bottom:24px}.team-initial.alt{background:var(--amber-soft);color:var(--amber)}.team-profile .eyebrow{font-size:.64rem;margin-bottom:8px}.team-profile h2{font-size:1.36rem;margin:0 0 7px}.team-profile p{font-size:.85rem;color:var(--muted)}.coverage{margin-top:20px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--paper)}.coverage>div>svg{color:var(--forest)}.coverage h3{margin:5px 0}.coverage p{color:var(--muted);font-size:.8rem;margin:0}.privacy-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.8fr);gap:22px}.lede{font-size:.88rem;color:var(--muted)}.privacy-term{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:15px 0;font-size:.81rem}.privacy-term span{color:var(--muted)}.privacy-term b{font-size:.81rem}.pale-sheet{background:var(--forest-light);padding:28px}.pale-sheet svg{color:var(--forest)}.pale-sheet h3{margin:16px 0 6px}.pale-sheet p{font-size:.8rem;color:var(--muted)}
+.clinician-banner{display:flex;justify-content:space-between;align-items:center;background:var(--forest-light);border-radius:17px;padding:clamp(22px,3vw,33px);gap:20px;margin-bottom:23px}.clinician-banner h2{margin:9px 0 4px}.clinician-banner p{font-size:.84rem;color:var(--muted);margin:0}.clinician-symbol{background:rgba(28,91,66,.07);color:var(--forest);width:85px;height:85px;flex:0 0 85px;display:grid;place-items:center;border-radius:50%}.clinician-observation{display:grid;grid-template-columns:31px 1fr;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}.observation-num{font:.78rem Arial,sans-serif;color:var(--forest);padding-top:7px}.clinician-observation h3{margin:0 0 4px}.clinician-observation p{color:var(--muted);font-size:.83rem;margin:0}.continuity-side{display:grid;gap:20px}.continuity-side .sheet>h3{margin:0 0 17px}.mini-timeline>div{position:relative;display:grid;gap:2px;padding:0 25px 19px;border-inline-start:1px solid var(--line);margin-inline-start:6px}.mini-timeline>div:last-child{border-color:transparent;padding-bottom:0}.mini-timeline i{position:absolute;inset-inline-start:-5px;top:5px;width:9px;height:9px;background:var(--forest);border-radius:50%}.mini-timeline b{font-size:.8rem}.mini-timeline small{color:var(--muted2);font-size:.69rem}.ai-panel{background:var(--paper);padding:25px}.ai-header{display:flex;gap:9px;align-items:center}.ai-header svg{color:var(--blue)}.ai-panel p{font-size:.79rem;color:var(--muted);margin:14px 0}.ai-draft{background:var(--amber-soft);border-radius:9px;color:var(--amber);font-size:.8rem;padding:12px;margin-bottom:11px}
+.journey-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.78fr);gap:23px;align-items:start}.subtle-copy{font-size:.79rem;color:var(--muted)}.journey-steps{display:grid;margin-top:28px}.journey-step{position:relative;display:grid;grid-template-columns:37px minmax(0,1fr) auto;gap:14px;align-items:start;padding-bottom:23px}.journey-step:not(:last-child)::before{content:"";position:absolute;inset-inline-start:18px;top:40px;bottom:5px;border-inline-start:1px solid var(--line)}.step-indicator{display:grid;place-items:center;height:37px;width:37px;border-radius:50%;background:var(--back);color:var(--muted);border:1px solid var(--line);font:.7rem Arial,sans-serif;z-index:1}.journey-step.done .step-indicator{background:var(--forest);color:var(--paper);border:0}.journey-step strong{display:block;font-size:.84rem;margin-top:5px}.journey-step small{color:var(--muted);font-size:.73rem;display:block;line-height:1.85}.journey-step .tag{margin-top:1px}.journey-aside{display:grid;gap:17px}.journey-aside .sheet h3{margin:9px 0 5px}.journey-aside .sheet p{font-size:.83rem;color:var(--muted)}.journey-aside .btn{max-width:100%}.journey-aside .aside-overline{padding:0;color:var(--muted2)}.minor-action{margin-top:14px}.soft-panel{background:var(--forest-light);padding:26px}.big-level{font:700 3.65rem/1.4 Georgia,serif;letter-spacing:-.06em;color:var(--forest);margin-top:7px}.soft-panel h4{font-size:.8rem;margin:0 0 9px}.blocker-list{padding-inline-start:17px;color:var(--muted);margin:0}.blocker-list li{font-size:.73rem;line-height:2}
+.source-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:23px;overflow:hidden}.source-summary>div{padding:23px;display:flex;flex-direction:column;gap:7px;border-inline-end:1px solid var(--line)}.source-summary>div:last-child{border:0}.source-summary span{font-size:.76rem;color:var(--muted)}.source-summary strong{font:700 2.15rem/1.3 Georgia,serif;letter-spacing:-.035em}.source-summary small{font-size:.65rem;color:var(--muted2)}.table-scroller{overflow-x:auto;overscroll-behavior-x:contain}.source-table{border-collapse:collapse;width:100%;min-width:500px}.source-table th,.source-table td{text-align:start;padding:15px 8px;border-bottom:1px solid var(--line);font-size:.72rem;vertical-align:middle}.source-table th{font-weight:700;color:var(--muted);font-size:.68rem}.source-table td{max-width:190px;line-height:1.9}.source-table tr:last-child td{border:0}.action-inline{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.workload-value{display:flex;align-items:baseline;gap:8px;padding:7px 0}.workload-value strong{font:700 3rem Georgia,serif}.workload-value span{font-size:.72rem;color:var(--muted)}.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.79rem}.audit-list{display:grid}.audit-row{display:grid;grid-template-columns:45px 1fr;gap:15px;border-bottom:1px solid var(--line);padding:17px 0}.audit-row:last-child{border:0}.audit-count{font:700 .82rem Arial,sans-serif;color:var(--forest);width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.audit-row strong{font-size:.83rem;display:block}.audit-row small{font-size:.7rem;color:var(--muted);display:block;margin-top:5px}.research-hero{display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--forest-deep);color:#eff9f0;border-radius:18px;padding:35px;margin-bottom:20px}.research-hero .eyebrow{color:#b3d7bc}.research-hero h2{font-size:clamp(1.3rem,2.1vw,1.8rem);max-width:660px;margin:11px 0}.research-hero p{font-size:.84rem;color:#bdd7c9;margin:0;max-width:620px}.research-hero>svg{color:#c2dfcd}.research-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.research-metrics>div{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:23px;display:grid;gap:13px}.research-metrics span{font-size:.78rem;color:var(--muted)}.research-metrics strong{font:700 2rem Georgia,serif}
+.lab-intro{display:flex;gap:12px;background:var(--forest-light);padding:19px;border-radius:13px;margin-bottom:25px}.lab-intro svg{color:var(--forest)}.lab-intro p{margin:0;font-size:.79rem}.scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.scenario-tile{min-height:133px;display:flex;flex-direction:column;align-items:start;gap:9px;text-align:start;border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:18px;color:var(--ink);transition:all var(--motion)}.scenario-tile:hover{transform:translateY(-2px);border-color:var(--sage)}.scenario-tile.picked{border:2px solid var(--forest);background:var(--forest-light)}.scenario-id{font:700 .69rem Arial,sans-serif;letter-spacing:.13em;color:var(--forest)}.scenario-tile strong{font-size:.84rem}.scenario-tile small{font-size:.68rem;color:var(--muted)}.lab-actions{display:flex;gap:11px;margin-top:23px;flex-wrap:wrap}.toast{position:fixed;z-index:400;bottom:22px;inset-inline-end:22px;max-width:min(430px,calc(100vw - 30px));background:#173f34;color:white;box-shadow:0 13px 35px rgba(0,0,0,.19);border-radius:12px;padding:14px 15px;display:flex;align-items:center;gap:11px;font-size:.78rem}.toast.is-error{background:#6e342e}.toast>span{flex:1}.toast>button{background:none;border:0;color:white;display:flex}.command-backdrop{position:fixed;z-index:500;inset:0;background:rgba(8,29,22,.52);display:flex;justify-content:center;align-items:flex-start;padding:14vh 15px 15px}.command-dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.2);width:min(550px,100%);overflow:hidden}.command-head{padding:18px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line)}.command-head strong{flex:1}.command-options{padding:10px}.command-options button{border:0;width:100%;display:flex;align-items:center;gap:13px;color:var(--ink);background:transparent;padding:11px;border-radius:8px;text-align:start}.command-options button:hover{background:var(--forest-light)}.command-options button span{flex:1}.command-foot{font-size:.7rem;padding:12px 18px;background:var(--back);color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:65px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted2);font:600 .67rem/1.6 Arial,'Noto Sans Arabic',sans-serif;letter-spacing:.02em}
+@media(min-width:1500px){.app-shell{grid-template-columns:280px 1fr}.main-content{padding-top:58px}}
+@media(max-width:1180px){.app-shell{grid-template-columns:218px minmax(0,1fr)}.sidebar{padding:22px 12px}.main-content{padding:30px 25px}.topbar{padding:12px 25px}.patient-content-layout{grid-template-columns:minmax(0,1fr) 226px;gap:20px}.journey-layout,.plan-columns{grid-template-columns:minmax(0,1fr) 270px}.source-summary>div{padding:16px}}
+@media(max-width:920px){.app-shell{display:block}.sidebar{position:relative;height:auto;padding:11px 15px;background:#123e34;display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;align-items:center}.brand{padding:0;min-width:165px}.brand small{display:none}.side-overline,.side-fill,.side-divider,.side-note{display:none}.nav-stack{display:flex;overflow-x:auto;gap:3px;flex:1;min-width:0;scrollbar-width:thin}.nav-link{width:auto;white-space:nowrap;padding:11px}.nav-link span{font-size:.77rem}.sidebar>.nav-link{width:auto}.topbar{min-height:63px}.split-layout,.journey-layout,.plan-columns{grid-template-columns:minmax(0,1fr) 290px}.patient-content-layout{grid-template-columns:minmax(0,1fr) 220px}.hero-art{height:230px}.orbit.one{width:200px}.orbit.two{width:157px}.source-summary{grid-template-columns:repeat(2,1fr)}.source-summary>div:nth-child(2){border:0}.source-summary>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:730px){.brand{min-width:auto}.brand b{font-size:18px}.brand-glyph{width:38px;height:38px}.nav-stack{order:4;flex-basis:100%}.sidebar>.nav-link{order:4}.topbar{padding:8px 15px;min-height:61px}.crumb span{display:none}.crumb svg{display:none}.top-actions{gap:5px}.role-select{min-width:112px;max-width:135px;padding:0 3px;font-size:.69rem}.icon-btn{min-width:34px;height:35px;padding:6px}.shortcut{display:none}.main-content{padding:24px 15px}.patient-hero{grid-template-columns:1fr;padding:27px 22px 28px;min-height:0}.hero-art{display:none}.hero h1{font-size:1.7rem}.hero p{font-size:.83rem}.hero-index{display:none}.patient-content-layout{display:block}.patient-aside{padding-top:30px}.care-team-portrait{display:flex;flex-wrap:wrap;gap:0 14px}.portrait-mark{margin:0;width:50px;height:50px}.care-team-portrait h3{margin:0}.care-team-portrait p{width:100%;margin-top:7px}.subtle-separator{width:100%}.split-layout,.journey-layout,.plan-columns,.privacy-layout{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.journey-step{grid-template-columns:36px minmax(0,1fr);gap:12px;padding-bottom:20px}.journey-step .tag{grid-column:2;justify-self:start;margin-top:-4px}.source-summary{grid-template-columns:repeat(2,1fr)}.source-summary>div{padding:14px}.source-summary strong{font-size:1.75rem}.scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-metrics{grid-template-columns:1fr}.coverage{display:block}.coverage>.tag{margin-top:10px}.clinician-symbol{width:60px;height:60px;flex-basis:60px}.page-heading{margin-bottom:22px}.page-heading h1{font-size:1.62rem}.footer{margin-top:35px}}
+@media(max-width:440px){.brand b{font-size:15px}.brand-glyph{width:35px;height:35px}.role-select{max-width:106px;min-width:103px}.sidebar{padding:10px}.nav-link{padding:9px 11px;gap:7px}.nav-link span{font-size:.69rem}.main-content{padding:17px 12px}.hero h1{font-size:1.45rem}.hero p{font-size:.78rem}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}.feature-main{padding:17px}.feature-bottom{display:block}.feature-bottom>div{margin-bottom:8px}.team-profile{padding:23px;min-height:auto}.plan-narrative{padding:22px;min-height:0}.plan-state-row{align-items:flex-start;flex-direction:column;gap:7px}.scenario-grid{grid-template-columns:1fr}.source-summary span{font-size:.69rem}.source-summary small{font-size:.61rem}.keyboard-hint{display:none}.source-table{min-width:530px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* FAMILY CARE V4 — context-aware health intelligence design language */
+.studio-content{margin-top:25px;min-width:0}.studio-tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 4px 13px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent;margin-top:8px;border-bottom:1px solid var(--line)}.studio-tab{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--muted);border:1px solid transparent;cursor:pointer;padding:10px 14px;border-radius:10px;font-weight:700;font-size:.75rem;white-space:nowrap;transition:background var(--motion)}.studio-tab.sel{background:var(--paper);color:var(--forest);box-shadow:0 3px 14px rgba(24,64,44,.04);border-color:var(--line)}.studio-tab:hover{background:var(--forest-light);color:var(--forest)}
+.studio-intro{background:radial-gradient(circle at 86% 44%,rgba(204,229,206,.18),transparent 38%),linear-gradient(120deg,#163f35,#103329);padding:clamp(26px,4vw,52px);border-radius:22px;color:white;display:grid;grid-template-columns:minmax(0,1fr) 205px;align-items:center;gap:25px;min-height:235px;overflow:hidden}.studio-eyebrow{font:700 .66rem Arial,sans-serif;letter-spacing:.23em;color:#b4d6c3;display:block;margin-bottom:14px}.studio-intro h2{font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.55;color:white;max-width:610px;margin:0 0 14px}.studio-intro p{color:#d5e7da;font-size:.83rem;line-height:2.15;max-width:670px;margin:0}.studio-signal{display:inline-flex;align-items:center;gap:8px;color:#bdd7c5;border-top:1px solid rgba(255,255,255,.17);padding-top:15px;margin-top:18px;font-size:.73rem}.studio-orbit{width:176px;height:176px;border:1px solid rgba(224,243,224,.34);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;position:relative;background:radial-gradient(circle,rgba(222,246,226,.07),transparent 70%)}.studio-orbit:before,.studio-orbit:after{content:"";position:absolute;border:1px dashed rgba(229,240,228,.19);border-radius:50%;inset:14px}.studio-orbit:after{inset:-18px;border-style:solid}.studio-orbit strong{letter-spacing:.22em;font:750 29px Georgia,serif;position:relative;z-index:1}.studio-orbit span{position:relative;z-index:1;font:700 9px Arial,sans-serif;color:#b5d8c2;letter-spacing:.23em}
+.studio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.studio-quick{margin-top:20px}.studio-action{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:23px;min-height:183px;text-align:start;border-radius:16px;display:flex;align-items:flex-start;flex-direction:column;gap:7px;transition:transform var(--motion),border-color var(--motion),box-shadow var(--motion)}.studio-action:hover{transform:translateY(-3px);border-color:var(--sage);box-shadow:var(--shadow)}.studio-action-icon{color:var(--forest);border-radius:11px;background:var(--forest-light);width:39px;height:39px;display:grid;place-items:center;margin-bottom:5px}.studio-action strong{font-size:.88rem}.studio-action small{color:var(--muted);font-size:.7rem;line-height:1.85}.studio-go{display:inline-flex;align-items:center;gap:5px;color:var(--forest);font-weight:750;font-size:.73rem;margin-top:auto;padding-top:7px}
+.studio-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:20px}.studio-panel{background:var(--paper);border:1px solid var(--line);padding:clamp(19px,2.7vw,29px);border-radius:17px;min-width:0}.studio-panel h3{font-size:1.06rem;line-height:1.8;margin:15px 0 13px}.studio-panel p{font-size:.81rem;color:var(--muted);line-height:2;margin:12px 0}.studio-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.79rem;font-weight:750;color:var(--ink)}.ai-status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:.62rem;font-weight:700;white-space:nowrap;color:var(--forest);background:var(--forest-light)}.ai-status.design{color:var(--blue);background:rgba(91,143,150,.12)}.ai-status.future{color:var(--amber);background:var(--amber-soft)}.ai-status.not-now{color:var(--red);background:var(--red-soft)}.studio-number-row{display:flex;justify-content:space-between;gap:10px;margin:22px 0}.studio-number-row>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-inline-end:1px solid var(--line);min-width:0;text-align:center}.studio-number-row>div:last-child{border:0}.studio-number-row strong{font:700 clamp(1.45rem,2vw,2rem) Georgia,serif;color:var(--forest)}.studio-number-row small{font-size:.68rem;color:var(--muted);line-height:1.6}.source-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.source-chips span{display:inline-flex;background:var(--cream);border:1px solid var(--line);font:.64rem/1.6 ui-monospace,Consolas,monospace;color:var(--muted);border-radius:6px;padding:5px 7px;direction:ltr;unicode-bidi:isolate}.ai-personalize{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px}.ai-personalize strong{font-size:.83rem}.ai-personalize p{margin:4px 0 0}.studio-two-buttons{display:flex;align-items:center;gap:5px;flex-shrink:0}.studio-choice{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--muted);font-size:.75rem}.studio-choice.on{background:var(--forest-light);border-color:var(--sage);color:var(--forest);font-weight:800}
+.studio-muted{color:var(--muted);font-size:.75rem}.studio-query-list,.studio-doc-list{display:grid;gap:9px;margin-top:18px}.studio-query{display:flex;align-items:center;gap:10px;text-align:start;width:100%;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--cream);padding:14px 13px;font-weight:650;font-size:.81rem}.studio-query:hover,.studio-query.active{background:var(--forest-light);border-color:var(--sage);color:var(--forest)}.ai-assistant-avatar{height:52px;width:52px;display:grid;place-items:center;border-radius:16px;color:#e8f5e9;background:#184d41;margin-top:22px}.studio-answer h3{font-size:1.05rem;max-width:550px;min-height:75px}.source-block{padding:14px;border-radius:10px;background:var(--cream);border:1px solid var(--line)}.source-block strong{font-size:.72rem}.studio-doc{display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--cream);padding:13px;color:var(--ink)}.studio-doc.active,.studio-doc:hover{border-color:var(--sage);background:var(--forest-light)}.studio-doc>span:nth-child(2){flex:1;min-width:0}.studio-doc strong{display:block;font-size:.78rem}.studio-doc small{display:block;color:var(--muted);font:600 .65rem ui-monospace,Consolas,monospace;margin-top:5px}.studio-doc-ic{color:var(--forest)}.studio-claims{margin:15px 0}.studio-claim{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.studio-claim>div{min-width:0}.studio-claim strong{display:block;font-size:.78rem;line-height:1.8}.studio-claim small{display:block;font:.68rem ui-monospace,Consolas,monospace;margin-top:3px;color:var(--muted)}.studio-comparison{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:9px;margin:22px 0}.comparison-side{border:1px solid var(--line);background:var(--cream);border-radius:13px;padding:23px 19px;min-height:155px;display:flex;flex-direction:column;gap:11px}.comparison-side.conflict{background:var(--amber-soft)}.comparison-side small{color:var(--muted);font:.62rem Arial,sans-serif;line-height:1.8}.comparison-side strong{font-size:.86rem}.comparison-side span{font-size:.76rem}.compare-vs{border-radius:50%;width:38px;height:38px;background:var(--forest-light);display:grid;place-items:center;font-size:20px;color:var(--forest)}.studio-chart{width:100%;height:auto;max-width:560px;margin:12px auto;display:block;color:var(--muted)}.studio-report{white-space:pre-wrap;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:.73rem;line-height:2.2;max-height:470px;overflow:auto}.studio-report-actions{margin-top:17px;display:flex}.studio-range-label{display:block;font-size:.85rem;margin-top:23px}.studio-range{width:100%;margin-top:15px;accent-color:#26755b}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.66rem}.scenario-flow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:25px 0}.scenario-flow span{background:var(--forest-light);padding:8px 11px;border-radius:9px;color:var(--forest);font-weight:700;font-size:.74rem}
+.studio-graph{min-height:300px;padding:18px;border-radius:15px;background:radial-gradient(circle at 50% 40%,var(--forest-light),var(--cream) 70%);display:flex;align-items:center;flex-direction:column;gap:25px}.graph-center{display:flex;align-items:center;gap:10px;color:var(--forest);font:700 .83rem ui-monospace,Consolas,monospace;padding:18px;border:1px solid var(--sage);border-radius:15px;background:var(--paper)}.graph-leaves{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.graph-leaf{display:inline-flex;gap:7px;align-items:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:700 .67rem ui-monospace,Consolas,monospace}.graph-leaf.selected,.graph-leaf:hover{background:var(--forest);color:var(--paper)}.graph-relations p{font:.73rem/1.8 ui-monospace,Consolas,monospace;border-bottom:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.graph-relations p span{color:var(--muted);margin:0 4px}
+.studio-filter-bar{display:flex;flex-wrap:wrap;gap:5px;margin:17px 0}.studio-filter{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 9px;border-radius:9px;font-size:.67rem}.studio-filter.chosen{background:var(--forest-light);color:var(--forest);border-color:var(--sage)}.agent-list{max-height:520px;overflow-y:auto;display:grid;gap:4px;scrollbar-width:thin}.agent-item{display:flex;align-items:center;gap:12px;text-align:start;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 8px;width:100%}.agent-item:hover,.agent-item.selected{border-color:var(--line);background:var(--cream)}.agent-item>small{font:700 .68rem ui-monospace,Consolas,monospace;color:var(--muted);flex:none}.agent-item span:nth-child(2){flex:1;min-width:0}.agent-item strong{display:block;font-size:.75rem}.agent-item em{display:block;font:normal .62rem Arial,sans-serif;color:var(--muted);margin-top:3px}.studio-agent-title{padding:20px 0}.studio-agent-title small{font:700 .75rem ui-monospace,Consolas,monospace;color:var(--muted)}.studio-agent-title h3{font-size:1.28rem}.studio-policy{display:grid;gap:9px;margin:12px 0 25px}.studio-policy>div{padding:13px;border:1px solid var(--line);border-radius:9px;display:grid;gap:4px}.studio-policy strong{font-size:.72rem}.studio-policy span{font-size:.73rem;color:var(--muted);line-height:1.7}.studio-gateway{background:linear-gradient(120deg,var(--forest-light),var(--cream));border-radius:14px;padding:22px;display:flex;justify-content:space-between;gap:25px}.studio-gateway>div:first-child{max-width:670px}.gateway-state{min-width:130px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center}.gateway-state strong{font:750 3rem Georgia,serif;color:var(--forest)}.gateway-state span{font-size:.73rem;text-align:center;color:var(--muted)}.model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:19px}.model-item{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.model-item small{color:var(--muted);font:650 .7rem monospace}.model-item strong{font:700 .73rem/1.5 Arial,sans-serif;overflow-wrap:anywhere}.model-item .ai-status{align-self:flex-start}
+@media(max-width:1250px){.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-action{min-height:157px}.studio-intro{grid-template-columns:minmax(0,1fr) 155px}.studio-orbit{width:133px;height:133px}}
+@media(max-width:870px){.studio-split{grid-template-columns:1fr}.studio-intro{grid-template-columns:1fr;min-height:0}.studio-orbit{display:none}.studio-panel{padding:19px}.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-personalize{flex-wrap:wrap}.model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-gateway{flex-wrap:wrap}.gateway-state{padding:14px;min-height:100px}}
+@media(max-width:440px){.studio-grid{grid-template-columns:1fr 1fr;gap:8px}.studio-action{padding:15px;min-height:178px}.studio-action strong{font-size:.77rem}.studio-action small{font-size:.65rem}.studio-intro{padding:23px}.studio-intro h2{font-size:1.45rem}.studio-comparison{grid-template-columns:1fr}.compare-vs{justify-self:center}.model-grid{grid-template-columns:1fr 1fr}.studio-tab{padding:9px 10px}.studio-number-row strong{font-size:1.35rem}}
+
+</style>
+</head>
+<body><div id="app"></div><script>
+const ROLES = ['person', 'clinician', 'coordinator', 'proxy', 'quality', 'research'];
+const SCENARIOS = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12'];
+const DEFAULT_PAGE = { person: 'today', clinician: 'continuity', coordinator: 'journey', proxy: 'today', quality: 'sources', research: 'research' };
+const NAV = {
+    person: ['today', 'story', 'plan', 'intelligence', 'team', 'privacy', 'lab'],
+    clinician: ['continuity', 'story', 'plan', 'journey', 'intelligence', 'lab'],
+    coordinator: ['journey', 'plan', 'team', 'lab'],
+    proxy: ['today', 'privacy', 'lab'],
+    quality: ['sources', 'audit', 'intelligence', 'lab'],
+    research: ['research', 'lab']
+};
+const SCENARIO_TITLES = {
+    S01: ['رحلة إحالة كاملة', 'Full referral journey'], S02: ['مسؤولية لم تُقبل', 'Unaccepted ownership'],
+    S03: ['حدث لم يصل للمنصة', 'Silent source gap'], S04: ['تعارض في الهوية', 'Identity conflict'],
+    S05: ['مسودة ذكاء بها خطأ', 'Incorrect AI draft'], S06: ['رفض مستنير', 'Informed refusal'],
+    S07: ['سحب تفويض أسري', 'Revoked family delegation'], S08: ['خارج ساعات الخدمة', 'After service hours'],
+    S09: ['محاولة إغلاق زائف', 'False closure attempt'], S10: ['ارتفاع عبء الفريق', 'Staff burden increase'],
+    S11: ['تكرار استقبال حدث', 'Duplicate event intake'], S12: ['الوصول والعربية والجوال', 'Accessibility and RTL']
+};
+const at = '2026-11-30T07:00:00Z';
+const fact = (id, ar, en, verification, source) => ({ id, ar, en, provenance: { source, occurredAt: '2026-11-24T09:00:00Z', receivedAt: '2026-11-24T09:12:00Z', verification } });
+function makeState(scenario = 'S01') {
+    const state = { version: 3, scenario, locale: 'ar', theme: 'light', fontSize: 1, role: 'person', page: 'today', personRef: 'PERSON-SYN-A', personDecision: 'pending', barrier: 'none', planApproved: false,
+        careTeam: { clinician: 'طبيب الأسرة الافتراضي', coordinator: 'منسق رعاية افتراضي', serviceHoursAr: 'الاستجابة ضمن ساعات الجهة المشاركة فقط، ولا توجد خدمة فعلية في هذا النموذج.', serviceHoursEn: 'Response depends on the participating provider’s hours. This demo provides no live care.' },
+        facts: [fact('H-1', 'زيارة سابقة موثقة في المحاكاة', 'Previous simulated visit', 'verified', 'Mock clinical record'), fact('H-2', 'اختلاف بين قائمتين للأدوية؛ يتطلب مطابقة بشرية', 'Medication-list discrepancy; needs human reconciliation', 'conflict', 'Two mock sources'), fact('H-3', 'يرغب الشخص في فهم الخطوة التالية وتجنب الانتظار بلا تفسير', 'Person wants a clear next step', 'reported', 'Synthetic person statement')],
+        source: [{ id: 'SRC-R1', personRef: 'PERSON-SYN-A', eligible: true, received: true, identity: scenario === 'S04' ? 'conflict' : 'matched', authorized: false, eventType: 'routine_referral', occurredAt: '2026-11-29T09:10:00Z', receivedAt: '2026-11-29T09:14:00Z', source: 'Synthetic primary-care source' }],
+        commitment: null, proxy: { granted: scenario === 'S07', scope: ['appointments', 'next-step'], expires: '2026-12-31', revokedAt: null },
+        ai: { enabled: true, draftStatus: 'available' }, workloadMinutes: scenario === 'S10' ? 92 : 24, audit: [], clock: 0, notice: null };
+    if (scenario === 'S03') {
+        state.source.push({ id: 'SRC-R2', personRef: 'PERSON-SYN-B', eligible: true, received: false, identity: 'matched', authorized: true, eventType: 'routine_referral', occurredAt: '2026-11-29T10:00:00Z', receivedAt: null, source: 'Independent synthetic source' });
+    }
+    if (scenario === 'S08') {
+        state.careTeam.serviceHoursAr = 'حدث افتراضي خارج ساعات التغطية. لا يوجد رصد أو رد طبي مباشر في هذه التجربة.';
+        state.careTeam.serviceHoursEn = 'Synthetic event outside provider coverage hours. No real monitoring or medical response.';
+    }
+    if (scenario === 'S02' || scenario === 'S09') {
+        const accepted = scenario === 'S09';
+        state.personDecision = 'accepted';
+        state.planApproved = true;
+        state.source[0].authorized = true;
+        state.commitment = { id: 'CARE-001', eventId: 'SRC-R1', planId: 'PLAN-001', assignedTo: 'COORD-DEMO', accepted, work: accepted ? 'accepted' : 'assigned', evidence: { booking: false, attendance: false, report: false, reviewed: false, communicated: false, understanding: 'unknown' }, history: [], version: 0 };
+        state.audit.push({ id: 'AUD-FIXTURE', step: 0, role: 'system', action: 'fixture', ar: 'حالة تمهيدية اصطناعية لاختبار ' + scenario, en: 'Synthetic setup fixture for ' + scenario });
+    }
+    return state;
+}
+const sourceMetrics = (s) => {
+    const eligible = s.source.filter(e => e.eligible), received = eligible.filter(e => e.received), verified = s.commitment?.work === 'closed_verified' ? 1 : 0;
+    return { eligible: eligible.length, received: received.length, missing: eligible.length - received.length, committed: s.commitment ? 1 : 0, verified, workload: s.workloadMinutes };
+};
+function proofBand(s) {
+    const ev = s.commitment?.evidence;
+    if (!ev)
+        return 'none';
+    if (ev.communicated)
+        return 'communicated';
+    if (ev.reviewed)
+        return 'reviewed';
+    if (ev.report)
+        return 'pending_review';
+    if (ev.booking || ev.attendance)
+        return 'submitted';
+    return 'none';
+}
+function illustrativeLevel(s) {
+    // DO NOT interpret as independently adjudicated C0-C6 or medical benefit.
+    const e = s.source[0];
+    if (!e.received)
+        return 'C0';
+    if (!s.commitment)
+        return 'C1';
+    const c = s.commitment;
+    if (c.evidence.communicated)
+        return 'C5';
+    if (c.evidence.reviewed)
+        return 'C4';
+    if (c.evidence.report || c.evidence.attendance)
+        return 'C3';
+    if (c.accepted)
+        return 'C2';
+    return 'C1';
+}
+function closureBlockers(s) {
+    const c = s.commitment;
+    if (!c)
+        return ['no_commitment'];
+    const reasons = [];
+    if (s.personDecision !== 'accepted')
+        reasons.push('person_decision');
+    if (!s.planApproved || !s.source[0].authorized)
+        reasons.push('clinical_authority');
+    if (s.source[0].identity !== 'matched')
+        reasons.push('identity');
+    if (!c.accepted)
+        reasons.push('ownership');
+    if (!c.evidence.booking)
+        reasons.push('booking');
+    if (!c.evidence.attendance)
+        reasons.push('attendance');
+    if (!c.evidence.report)
+        reasons.push('returned_report');
+    if (!c.evidence.reviewed)
+        reasons.push('clinical_review');
+    if (!c.evidence.communicated)
+        reasons.push('communication');
+    return reasons;
+}
+function isProxyAllowed(s, scope = 'next-step') {
+    return s.proxy.granted && !s.proxy.revokedAt && s.proxy.scope.includes(scope);
+}
+function canView(s, page) {
+    if (!NAV[s.role].includes(page))
+        return false;
+    if (s.role === 'proxy' && page === 'today' && !isProxyAllowed(s))
+        return false;
+    return true;
+}
+function reject(code) { const e = new Error(code); e.code = code; throw e; }
+function requireRole(s, roles) { if (!roles.includes(s.role))
+    reject('permission'); }
+function requireCommit(s) { if (!s.commitment)
+    reject('no_commitment'); return s.commitment; }
+function log(s, action, ar, en) { const record = { id: `AUD-${s.audit.length + 1}`, step: ++s.clock, role: s.role, action, ar, en }; s.audit.unshift(record); if (s.commitment) {
+    s.commitment.history.unshift(record);
+    s.commitment.version++;
+} }
+function act(previous, action, payload = {}) {
+    let s = structuredClone(previous);
+    s.notice = null;
+    if (action === 'reset' || action === 'scenario') {
+        let n = makeState(action === 'scenario' ? (payload.scenario || 'S01') : s.scenario);
+        n.locale = s.locale;
+        n.theme = s.theme;
+        n.fontSize = s.fontSize;
+        return n;
+    }
+    if (action === 'role') {
+        const role = payload.role;
+        if (!ROLES.includes(role))
+            reject('permission');
+        s.role = role;
+        s.page = DEFAULT_PAGE[role];
+        return s;
+    }
+    if (action === 'page') {
+        const page = payload.page;
+        if (!canView(s, page))
+            reject('permission');
+        s.page = page;
+        return s;
+    }
+    if (action === 'language') {
+        s.locale = s.locale === 'ar' ? 'en' : 'ar';
+        return s;
+    }
+    if (action === 'theme') {
+        s.theme = s.theme === 'light' ? 'dark' : 'light';
+        return s;
+    }
+    if (action === 'font') {
+        s.fontSize = s.fontSize >= 1.25 ? 1 : s.fontSize + .125;
+        return s;
+    }
+    if (action === 'ackPlan') {
+        requireRole(s, ['person']);
+        if (s.personDecision !== 'pending')
+            reject('already_decided');
+        s.personDecision = 'accepted';
+        log(s, action, 'أقرّ الشخص رغبته في متابعة الخطة الافتراضية', 'Person accepted the synthetic shared plan');
+        return s;
+    }
+    if (action === 'reportBarrier') {
+        requireRole(s, ['person']);
+        if (!['none', 'transport', 'cost', 'clarification'].includes(payload.barrier))
+            reject('invalid_reason');
+        s.barrier = payload.barrier;
+        log(s, action, 'سُجل عائق يذكره الشخص في المحاكاة', 'Person-reported barrier recorded in simulation');
+        return s;
+    }
+    if (action === 'refusePlan') {
+        requireRole(s, ['person']);
+        if (s.personDecision === 'refused_informed' || s.commitment?.work === 'closed_verified')
+            reject('invalid_state');
+        s.personDecision = 'refusal_requested';
+        log(s, action, 'طلب الشخص توثيق رفضه في محاكاة القرار', 'Person requested documented refusal');
+        return s;
+    }
+    if (action === 'documentRefusal') {
+        requireRole(s, ['clinician']);
+        if (s.personDecision !== 'refusal_requested')
+            reject('invalid_state');
+        s.personDecision = 'refused_informed';
+        log(s, action, 'وثّق الطبيب الرفض المستنير بصورة افتراضية، دون اعتباره إخفاقًا', 'Clinician documented synthetic informed refusal, not failure');
+        return s;
+    }
+    if (action === 'resolveIdentity') {
+        requireRole(s, ['clinician']);
+        if (s.source[0].identity !== 'conflict')
+            reject('invalid_state');
+        s.source[0].identity = 'matched';
+        log(s, action, 'تمت مطابقة الهوية يدويًا داخل المحاكاة', 'Synthetic human identity reconciliation');
+        return s;
+    }
+    if (action === 'authorizePlan') {
+        requireRole(s, ['clinician']);
+        if (s.personDecision !== 'accepted')
+            reject('person_decision');
+        if (s.source[0].identity !== 'matched')
+            reject('identity');
+        if (s.planApproved)
+            reject('already_done');
+        s.planApproved = true;
+        s.source[0].authorized = true;
+        log(s, action, 'اعتمد طبيب افتراضي خطة إحالة غير عاجلة للمحاكاة', 'Synthetic clinician authorized non-urgent mock referral');
+        return s;
+    }
+    if (action === 'create') {
+        requireRole(s, ['coordinator']);
+        const e = s.source[0];
+        if (!e.received)
+            reject('not_received');
+        if (e.identity !== 'matched')
+            reject('identity');
+        if (!s.planApproved || !e.authorized)
+            reject('clinical_authority');
+        if (s.personDecision !== 'accepted')
+            reject('person_decision');
+        if (s.commitment)
+            reject('already_done');
+        s.commitment = { id: 'CARE-001', eventId: e.id, planId: 'PLAN-001', assignedTo: 'COORD-DEMO', accepted: false, work: 'assigned', evidence: { booking: false, attendance: false, report: false, reviewed: false, communicated: false, understanding: 'unknown' }, history: [], version: 0 };
+        log(s, action, 'أُنشئ التزام رعاية مرتبط بالحدث والخطة والقرار', 'Care commitment created from source, plan and clinician decision');
+        return s;
+    }
+    if (action === 'accept') {
+        requireRole(s, ['coordinator']);
+        const c = requireCommit(s);
+        if (c.accepted || c.work !== 'assigned')
+            reject('invalid_state');
+        c.accepted = true;
+        c.work = 'accepted';
+        log(s, action, 'قبل المنسق المسؤولية صراحةً', 'Coordinator explicitly accepted responsibility');
+        return s;
+    }
+    if (action === 'book') {
+        requireRole(s, ['coordinator']);
+        const c = requireCommit(s);
+        if (!c.accepted || c.evidence.booking || c.work === 'closed_verified')
+            reject('invalid_state');
+        c.evidence.booking = true;
+        c.work = 'booked';
+        log(s, action, 'استُقبل تأكيد حجز اصطناعي؛ الحجز لا يعني الحضور', 'Synthetic booking acknowledgment; not attendance');
+        return s;
+    }
+    if (action === 'attendance') {
+        requireRole(s, ['coordinator']);
+        const c = requireCommit(s);
+        if (!c.evidence.booking || c.evidence.attendance)
+            reject('invalid_state');
+        c.evidence.attendance = true;
+        c.work = 'attended';
+        log(s, action, 'استُقبل تأكيد حضور اصطناعي من جهة افتراضية', 'Synthetic provider attendance acknowledgment');
+        return s;
+    }
+    if (action === 'report') {
+        requireRole(s, ['coordinator']);
+        const c = requireCommit(s);
+        if (!c.evidence.attendance || c.evidence.report)
+            reject('invalid_state');
+        c.evidence.report = true;
+        c.work = 'report_received';
+        log(s, action, 'وصل تقرير اختصاصي اصطناعي غير مراجع بعد', 'Synthetic specialist report received; not yet clinician reviewed');
+        return s;
+    }
+    if (action === 'reviewReport') {
+        requireRole(s, ['clinician']);
+        const c = requireCommit(s);
+        if (!c.evidence.report || c.evidence.reviewed)
+            reject('invalid_state');
+        c.evidence.reviewed = true;
+        c.work = 'reviewed';
+        log(s, action, 'راجع الطبيب التقرير الاصطناعي وأجاز المضي في الإبلاغ', 'Mock clinician reviewed specialist report');
+        return s;
+    }
+    if (action === 'communicate') {
+        requireRole(s, ['clinician']);
+        const c = requireCommit(s);
+        if (!c.evidence.reviewed || c.evidence.communicated)
+            reject('invalid_state');
+        c.evidence.communicated = true;
+        c.work = 'communicated';
+        log(s, action, 'سُجّل إبلاغ محاكى للشخص، دون إرسال رسالة حقيقية', 'Simulated communication recorded; no real message sent');
+        return s;
+    }
+    if (action === 'understand') {
+        requireRole(s, ['person']);
+        const c = requireCommit(s);
+        if (!c.evidence.communicated)
+            reject('not_communicated');
+        if (c.evidence.understanding === 'acknowledged')
+            reject('already_done');
+        c.evidence.understanding = 'acknowledged';
+        log(s, action, 'ذكر الشخص الافتراضي أنه فهم الخطوة؛ لا يثبت ذلك منفعة صحية', 'Synthetic person acknowledged understanding; no clinical benefit proven');
+        return s;
+    }
+    if (action === 'attemptClose' || action === 'close') {
+        requireRole(s, ['coordinator']);
+        const c = requireCommit(s);
+        if (c.work === 'closed_verified')
+            reject('already_done');
+        const blockers = closureBlockers(s);
+        if (blockers.length)
+            reject(blockers[0]);
+        c.work = 'closed_verified';
+        log(s, 'close', 'أُغلق التزام متابعة محدد بدليل اصطناعي مراجع، وليس رحلة الرعاية كلها', 'Specific mock follow-up closed with reviewed evidence; care journey remains open');
+        return s;
+    }
+    if (action === 'reopen') {
+        requireRole(s, ['clinician']);
+        const c = requireCommit(s);
+        if (c.work !== 'closed_verified')
+            reject('invalid_state');
+        c.work = 'reopened';
+        c.evidence.reviewed = false;
+        c.evidence.communicated = false;
+        c.evidence.understanding = 'unknown';
+        log(s, action, 'أعيد فتح الالتزام مع حفظ تاريخ الدليل والمراجعة السابقة', 'Commitment reopened without erasing the former audit and evidence claims');
+        return s;
+    }
+    if (action === 'grantProxy') {
+        requireRole(s, ['person']);
+        if (s.proxy.granted && !s.proxy.revokedAt)
+            reject('already_done');
+        s.proxy.granted = true;
+        s.proxy.revokedAt = null;
+        log(s, action, 'منح الشخص تفويضًا محدودًا للمواعيد والخطوة التالية فقط', 'Person granted appointment/next-step-only demo delegation');
+        return s;
+    }
+    if (action === 'revokeProxy') {
+        requireRole(s, ['person']);
+        if (!isProxyAllowed(s))
+            reject('invalid_state');
+        s.proxy.revokedAt = `SIM-STEP-${s.clock + 1}`;
+        s.proxy.granted = false;
+        log(s, action, 'سُحب تفويض الأسرة، وأُوقف الوصول إلى النظرة المستقبلية', 'Family delegation revoked and further demo access blocked');
+        return s;
+    }
+    if (action === 'rejectAI') {
+        requireRole(s, ['clinician']);
+        if (s.ai.draftStatus === 'rejected')
+            reject('already_done');
+        s.ai.draftStatus = 'rejected';
+        log(s, action, 'رفض الطبيب مسودة ذكاء اصطناعي تضمنت معلومة غير موجودة بالمصدر', 'Clinician rejected hallucinated synthetic AI draft');
+        return s;
+    }
+    if (action === 'toggleAI') {
+        requireRole(s, ['quality']);
+        s.ai.enabled = !s.ai.enabled;
+        log(s, action, 'غيّر مسؤول السلامة تشغيل المساعدة الافتراضية', 'Safety lead toggled mock AI assistance');
+        return s;
+    }
+    if (action === 'reconcile') {
+        requireRole(s, ['quality']);
+        const e = s.source.find(x => !x.received);
+        if (!e)
+            reject('no_gap');
+        e.received = true;
+        e.receivedAt = at;
+        log(s, action, 'تم استلام الحدث المتأخر بعد اكتشاف الفجوة؛ لم يُنشأ التزام تلقائيًا', 'Late source event ingested; no automatic commitment');
+        return s;
+    }
+    if (action === 'duplicate') {
+        requireRole(s, ['quality']);
+        const before = s.source.length;
+        const received = s.source.filter(e => e.received).length;
+        if (before !== s.source.length || received !== s.source.filter(e => e.received).length)
+            reject('unknown');
+        log(s, action, 'رفض تكرار استيعاب نفس معرف الحدث؛ لا التزام مكرر', 'Duplicate event detected; idempotent intake');
+        return s;
+    }
+    if (action === 'increaseBurden') {
+        requireRole(s, ['quality']);
+        s.workloadMinutes += 21;
+        log(s, action, 'أُضيف عبء افتراضي وتغيرت دقائق الفريق التوضيحية', 'Synthetic team workload increased');
+        return s;
+    }
+    return reject('unknown_action');
+}
+
+const AGENTS = [
+    ['A01', 'Personal Health Companion', 'مرافق المعرفة الشخصية', 'demo', 'Contextual navigation and cited sample answers'],
+    ['A02', 'Personal Health Chief of Staff', 'موجز القيادة الشخصية', 'design', 'Cross-workflow summaries; no autonomous authority'],
+    ['A03', 'Longitudinal Memory', 'ذاكرة الصحة الطولية', 'demo', 'Indexed synthetic events with source references'],
+    ['A04', 'Health Knowledge Graph', 'رابط المعرفة والعلاقات', 'demo', 'Demonstration graph of typed references'],
+    ['A05', 'Document Intelligence', 'فهم المستندات', 'demo', 'Structured synthetic sample document extraction'],
+    ['A06', 'Visit Prep & Debrief', 'تحضير الزيارة ومراجعتها', 'demo', 'Exportable sourced mock visit brief'],
+    ['A07', 'Medication Intelligence', 'مقارنة مصادر الأدوية', 'demo', 'Text differences; no drug safety decisions'],
+    ['A08', 'Lab & Results', 'موجز النتائج', 'demo', 'Synthetic trend without interpretation'],
+    ['A09', 'Referral Navigator', 'متابعة الإحالات', 'demo', 'Domain-controlled referral workflow'],
+    ['A10', 'Adherence & Barrier', 'فهم عوائق الخطة', 'demo', 'User-reported practical barriers'],
+    ['A11', 'Family Support', 'مساعدة الأسرة', 'design', 'Purpose-limited assistance with authorization'],
+    ['A12', 'Lifestyle Coach', 'دعم نمط الحياة', 'future', 'Only with safe wellness scope and consent'],
+    ['A13', 'Home Monitoring', 'قراءات المنزل', 'future', 'Requires responsible monitoring and clinical protocols'],
+    ['A14', 'Personal Medical Research', 'بحث معلوماتي موثق', 'design', 'Future retrieval of vetted medical sources'],
+    ['A15', 'What-if Simulator', 'محاكاة ماذا لو', 'demo', 'Administrative timelines only; not health forecasts'],
+    ['A16', 'Predictive Risk', 'توقع المخاطر', 'not-now', 'Requires model validation and regulatory assessment'],
+    ['A17', 'Safety & Quality Sentinel', 'مراقبة الجودة والسلامة', 'design', 'Rules and independent assurance, no clinical watch'],
+    ['A18', 'Personal Privacy Guardian', 'حارس الخصوصية', 'demo', 'Scope visibility and revocation demonstration'],
+    ['A19', 'Export & Handoff', 'التصدير والتسليم', 'demo', 'Local synthetic plain-text report export'],
+    ['A20', 'AI Critic & Verifier', 'مدقق المخرجات', 'demo', 'Reject unsupported sample claims'],
+    ['A21', 'Notification Optimization', 'تنظيم الإشعارات', 'design', 'Preferences without actual delivery'],
+    ['A22', 'Care Commitment', 'مساعد التزامات الرعاية', 'demo', 'Draft support only; domain owns transitions'],
+    ['A23', 'Timeline Reconstruction', 'إعادة بناء التسلسل', 'demo', 'Sort known sourced synthetic timestamps'],
+    ['A24', 'Symptom Journal', 'دفتر الأعراض', 'future', 'Requires scope and review paths'],
+    ['A25', 'Doctor Communication', 'التحضير للتواصل مع الطبيب', 'design', 'Drafts require human approval'],
+    ['A26', 'Family Communication', 'تواصل الأسرة', 'design', 'Delegated-only and privacy-redacted drafts'],
+    ['A27', 'Data Quality', 'فحص جودة البيانات', 'demo', 'Flag missing, conflicting and unverified sources'],
+    ['A28', 'Model Selection', 'اختيار النموذج', 'design', 'Provider-neutral gateway specification only'],
+    ['A29', 'Automation Approval', 'موافقة الأتمتة', 'design', 'Explicit approval for any external action'],
+    ['A30', 'Personalization', 'تفضيلات التجربة', 'demo', 'Local UI preferences only']
+];
+const agentCatalog = AGENTS.map(([id, name, ar, phase, job]) => ({ id, name, ar, phase, job }));
+const modelNames = ['General LLM', 'Medical-tuned LLM', 'Small On-device LLM', 'Embeddings', 'Reranker', 'Vision-Language', 'OCR', 'Speech-to-Text', 'Text-to-Speech', 'Entity Extraction', 'Document Classifier', 'Medication Extraction', 'Lab Trend', 'Time-Series Forecasting', 'Anomaly Detection', 'Risk Prediction', 'Adherence Prediction', 'Delay Prediction', 'Recommendation', 'Causal Inference', 'Simulation', 'Personalization', 'Alert Fatigue', 'Family Load', 'Graph Embedding', 'Trust Scoring', 'Hallucination Detection', 'Source Grounding', 'Multimodal Fusion', 'Agent Planning'];
+const modelCatalog = modelNames.map((name, index) => ({ id: `M${String(index + 1).padStart(2, '0')}`, name, phase: (index === 20 || index === 27) ? 'design' : 'future' }));
+const sampleDocs = [
+    { id: 'DOC-S01', ar: 'محضر زيارة طب الأسرة', en: 'Primary-care visit record', date: '2026-11-24', source: 'Mock clinical record', type: 'visit', lines: [
+            { id: 'V1', ar: 'زيارة روتينية سابقة في المحاكاة', en: 'Prior routine mock visit', status: 'mock-verified' },
+            { id: 'V2', ar: 'اقتراح إحالة تخصصية روتينية بحاجة لاعتماد', en: 'Proposed routine specialist referral pending authorization', status: 'reported' },
+            { id: 'V3', ar: 'هدف الشخص: معرفة الخطوة التالية', en: 'Person goal: understand the next step', status: 'reported' }
+        ] },
+    { id: 'DOC-S02', ar: 'مراجعة مصادر الأدوية', en: 'Medication reconciliation samples', date: '2026-11-26', source: 'Two synthetic source records', type: 'meds', lines: [
+            { id: 'RX1', ar: 'السجل الأول يذكر: دواء تجريبي أ، الجرعة 1', en: 'Source 1: fictional medicine A, dose 1', status: 'reported' },
+            { id: 'RX2', ar: 'السجل الثاني يذكر: دواء تجريبي أ، الجرعة 2', en: 'Source 2: fictional medicine A, dose 2', status: 'conflict' },
+            { id: 'RX3', ar: 'المطابقة تحتاج مختصًا؛ لا توصية بتعديل الجرعة', en: 'Clinician reconciliation required; no dose-change advice', status: 'mock-verified' }
+        ] },
+    { id: 'DOC-S03', ar: 'رد إحالة افتراضي', en: 'Synthetic specialist return', date: '2026-11-29', source: 'Simulated specialist feed', type: 'referral', lines: [
+            { id: 'R1', ar: 'حالة الإحالة تتطلب تمييز الحجز عن الحضور', en: 'Booking and attendance must be distinguished', status: 'mock-verified' },
+            { id: 'R2', ar: 'التقرير العائد لا يعني مراجعة الطبيب', en: 'Report receipt does not imply clinician review', status: 'mock-verified' }
+        ] }
+];
+const trendSamples = [{ period: '09/26', value: 12.4 }, { period: '10/26', value: 12.7 }, { period: '11/26', value: 12.2 }, { period: '12/26', value: 12.6 }];
+function demoSearch(topic, locale) {
+    const map = {
+        plan: { ar: 'الخطة المقترحة تتطلب قرارًا مخولًا وإقرار الشخص. لا يعني عرضها أنها أُنجزت.', en: 'The proposed plan requires an authorized clinical decision and the person’s choice. Viewing it is not completion.', sources: ['DOC-S01:V2', 'PLAN-001'], label: 'demo-rule' },
+        visit: { ar: 'تحتوي الزيارة الاصطناعية على هدف فهم الخطوة التالية ومقترح إحالة روتينية يحتاج اعتمادًا.', en: 'The synthetic visit includes a next-step clarity goal and a routine referral proposal awaiting authorization.', sources: ['DOC-S01:V2', 'DOC-S01:V3'], label: 'demo-rule' },
+        meds: { ar: 'هناك اختلاف مكتوب بين مصدرين اصطناعيين في جرعة دواء وهمي. يُرفع للمختص دون اقتراح تعديل.', en: 'Two fictional records disagree on a fictional dose. Escalate for professional reconciliation; do not suggest changes.', sources: ['DOC-S02:RX1', 'DOC-S02:RX2'], label: 'demo-rule' },
+        results: { ar: 'مخطط القياسات في هذه النسخة أرقام تعليمية لا تخص شخصًا أو تحليلًا سريريًا.', en: 'The trend graph uses teaching numbers, not patient measurements or clinical lab data.', sources: ['DATA-DEMO-01'], label: 'demo-rule' },
+        family: { ar: 'تفويض الأسرة في النموذج يشمل المواعيد والخطوة التالية فقط. لا يتيح رؤية المعلومات الحساسة.', en: 'The demo delegation covers appointments and next steps only; sensitive records remain inaccessible.', sources: ['POLICY-DL1', 'PROXY-DEMO'], label: 'demo-rule' },
+        gaps: { ar: 'يُقارن سجل الأحداث المستقل بما استقبلته المنصة لكشف الأحداث التي لم تصل؛ لا تعني الفجوة خطرًا سريريًا بذاتها.', en: 'An independent source ledger is compared with ingested events; a mismatch is not itself a clinical risk finding.', sources: ['SRC-R1', 'SOURCE-LEDGER-DEMO'], label: 'demo-rule' }
+    };
+    return map[topic];
+}
+function syntheticVisitBrief(language, phase, barrier) {
+    if (language === 'ar')
+        return [
+            'FAMILY CARE V4 | موجز زيارة اصطناعي | غير سريري', '',
+            'الشخص: PERSON-SYN-A (هوية تجريبية فقط)',
+            'المصدر: DOC-S01 / Mock clinical record',
+            'الهدف المصرح به: فهم الخطوة التالية والسبب وراء المتابعة [DOC-S01:V3]',
+            `حالة رحلة الرعاية: ${phase}`,
+            `العائق المبلَّغ عنه: ${barrier === 'none' ? 'لا يوجد عائق مسجل' : barrier} [SYNTHETIC-USER]`,
+            'معلومة تحتاج مطابقة: اختلاف مكتوب بين مصدري دواء وهمي [DOC-S02:RX1,RX2]',
+            'أسئلة للتحضير: ما الهدف من المتابعة؟ ما الدليل المطلوب؟ كيف أعرف أن الطبيب راجع التقرير؟',
+            'تنبيه: هذا موجز تعليمي؛ لا توجد مراجعة طبية أو معلومات شخص حقيقي أو اتصال بطبيب.'
+        ].join('\n');
+    return ['FAMILY CARE V4 | SYNTHETIC VISIT BRIEF | NON-CLINICAL', '',
+        'Person: PERSON-SYN-A (fictional identity)', 'Source: DOC-S01 / Mock clinical record',
+        'Person goal: understand next step [DOC-S01:V3]', `Care journey: ${phase}`, `Reported barrier: ${barrier} [SYNTHETIC-USER]`,
+        'Mock medicine discrepancy needs clinician reconciliation [DOC-S02:RX1,RX2]',
+        'Visit questions: Why follow up? What evidence is needed? When will a clinician review the report?',
+        'Demonstration only. No real records, clinicians or medical recommendations.'].join('\n');
+}
+function simulateAdministrativeDelay(days) {
+    if (!Number.isInteger(days) || days < 0 || days > 30)
+        throw Error('invalid_simulation_days');
+    const base = 3;
+    return { days, scenarioDuration: base + days, affectedSteps: days === 0 ? 0 : 2, classification: days === 0 ? 'on-schedule' : days <= 7 ? 'longer-wait' : 'review-coordination', disclaimer: 'Administrative scenario only: not a disease or health-outcome forecast.' };
+}
+function sourceDifference() { return { conflicts: 1, unverified: 2, documents: sampleDocs.length, sourceRefs: ['DOC-S02:RX1', 'DOC-S02:RX2'] }; }
+function mockGraph() { return { nodes: ['PERSON-SYN-A', 'CARE-TEAM', 'PLAN-001', 'SRC-R1', 'DOC-S01', 'DOC-S02', 'CARE-001'], edges: [['PERSON-SYN-A', 'PLAN-001', 'has plan'], ['CARE-TEAM', 'PERSON-SYN-A', 'supports'], ['DOC-S01', 'PLAN-001', 'derived source'], ['SRC-R1', 'CARE-001', 'origin'], ['DOC-S02', 'PERSON-SYN-A', 'requires review']] }; }
+
+/* Family Care V3 prototype UI. All people, providers and events are explicitly synthetic. */
+const KEY = 'familycare-v4-synthetic-only';
+const $ = (q) => document.querySelector(q);
+let state = (() => { try {
+    const x = sessionStorage.getItem(KEY);
+    if (x) {
+        const p = JSON.parse(x);
+        if (p.version === 3 && ROLES.includes(p.role) && SCENARIOS.includes(p.scenario))
+            return p;
+    }
+}
+catch { } return makeState(); })();
+let toast = null, toastTimeout = null, commandOpen = false;
+let studioTab = 'overview', studioTopic = 'visit', studioDoc = 'DOC-S01', studioDays = 7, studioAgent = 'A01', studioAgentFilter = 'all', studioGraphNode = 'PERSON-SYN-A', studioPreference = 'concise';
+const tr = (ar, en) => state.locale === 'ar' ? ar : en;
+const h = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+function icon(n, size = 20) {
+    const p = {
+        heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M2 12h2m16 0h2M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/>',
+        moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>',
+        chevron: '<path d="m9 18 6-6-6-6"/>', arrow: '<path d="m5 12 14 0m-6-6 6 6-6 6"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        check: '<path d="m5 12 4 4 10-10"/>', checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/>',
+        alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>',
+        shield: '<path d="M12 2 4.5 5.3V11c0 5 3 8.5 7.5 11 4.5-2.5 7.5-6 7.5-11V5.3L12 2Z"/><path d="m9 12 2 2 4-4"/>',
+        user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+        users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2"/><path d="M16 6a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 4"/>',
+        file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/>',
+        book: '<path d="M3 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H3zM13 8a3 3 0 0 1 3-3h5v13h-5a3 3 0 0 0-3 3"/>',
+        layers: '<path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/>',
+        network: '<circle cx="12" cy="4" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m11 6-5 11m7-11 5 11m-11 2h10"/>',
+        spark: '<path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 15 .6 1.4L21 19l-1.4.6L19 21l-.6-1.4L17 19l1.4-.6L19 17Z"/>',
+        activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+        eye: '<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="2.5"/>',
+        lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+        unlock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/>',
+        refresh: '<path d="M3 11a9 9 0 0 1 15.5-5.5L21 8m0-5v5h-5M21 13a9 9 0 0 1-15.5 5.5L3 16m0 5v-5h5"/>',
+        search: '<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a16 16 0 0 0 0 18M12 3a16 16 0 0 1 0 18"/>',
+        clipboard: '<rect x="5" y="5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m8 14 2 2 5-5"/>',
+        calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+        menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        x: '<path d="M5 5 19 19M19 5 5 19"/>',
+        chart: '<path d="M4 20V9m6 11V4m6 16v-8m5 8V7"/>',
+        arrowRight: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+        handshake: '<path d="m2 10 5-5 4 2 2-2 4 1 5 4-6 7-4-2-4 2-6-7Z"/><path d="m8 11 6 5m-3-9 4 3"/>'
+    };
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p[n] || p.info}</svg>`;
+}
+const button = (title, action, kind = 'secondary', extra = '') => `<button class="btn ${kind}" type="button" data-act="${h(action)}" ${extra}>${h(title)}</button>`;
+const note = (title, txt, kind = 'neutral') => `<div class="notice ${kind}">${icon(kind === 'danger' ? 'alert' : kind === 'success' ? 'checkCircle' : 'info', 18)}<div><strong>${h(title)}</strong><span>${h(txt)}</span></div></div>`;
+const tag = (txt, kind = 'neutral') => `<span class="tag ${kind}">${h(txt)}</span>`;
+function stage() {
+    if (state.personDecision === 'refused_informed')
+        return tr('تم توثيق قرار الرفض المستنير', 'Informed refusal documented');
+    if (state.personDecision === 'refusal_requested')
+        return tr('بانتظار مناقشة قرار الرفض', 'Refusal awaiting clinician review');
+    if (state.commitment?.work === 'closed_verified')
+        return tr('أُغلقت متابعة محددة بدليل مراجع', 'One follow-up closed with reviewed evidence');
+    if (state.commitment?.evidence.communicated)
+        return tr('تم إبلاغ الشخص بالمحاكاة', 'Simulated update recorded');
+    if (state.commitment?.evidence.reviewed)
+        return tr('راجع الطبيب التقرير الاصطناعي', 'Synthetic report reviewed');
+    if (state.commitment?.evidence.report)
+        return tr('تقرير التخصص بانتظار المراجعة', 'Specialist report awaiting review');
+    if (state.commitment?.evidence.attendance)
+        return tr('حضور محاكى؛ التقرير لم يعد', 'Synthetic attendance; report outstanding');
+    if (state.commitment?.evidence.booking)
+        return tr('تم حجز الموعد افتراضيًا؛ ليس إثبات حضور', 'Mock booking; not attendance');
+    if (state.commitment?.accepted)
+        return tr('قبل المنسق المتابعة', 'Coordinator accepted follow-through');
+    if (state.commitment)
+        return tr('بانتظار قبول مسؤولية المنسق', 'Awaiting coordinator acceptance');
+    if (state.planApproved)
+        return tr('قرار الطبيب موجود؛ المتابعة لم تُسند', 'Clinician decision recorded; follow-up not assigned');
+    if (state.personDecision === 'accepted')
+        return tr('سُجل قبول الشخص؛ بانتظار قرار الطبيب', 'Person agreed; awaiting clinician decision');
+    return tr('الخطة المقترحة تحتاج مشاركة الشخص', 'Shared plan awaits person input');
+}
+function primaryHint() {
+    if (state.personDecision === 'refused_informed')
+        return tr('تم احترام قرار الشخص. لا تُحسب هذه الحالة إنجازًا أو تقصيرًا.', 'Person’s decision is respected; not counted as completion or non-compliance.');
+    if (state.personDecision === 'refusal_requested')
+        return tr('لا تعد الخطة معتمدة. يحتاج طلب الرفض إلى مراجعة الطبيب في المحاكاة.', 'Plan not authorized; clinician must document refusal in demo.');
+    if (!state.planApproved)
+        return state.personDecision === 'pending' ? tr('راجع هدفك وخطتك، ثم أخبر فريق الرعاية برغبتك في المتابعة أو حاجتك إلى مناقشة أخرى.', 'Review the proposed plan and indicate your preference.') : tr('سجل الطبيب قرار المتابعة بعد مراجعته للمعلومات.', 'Clinician review is next.');
+    if (!state.commitment)
+        return tr('صدر القرار؛ لم تُقبل بعد مسؤولية متابعة التنفيذ.', 'Decision exists; operational follow-through has not been accepted.');
+    if (!state.commitment.evidence.booking)
+        return tr('الفريق يتابع ترتيب الموعد، ولا توجد خدمة حجز حقيقية هنا.', 'Team is coordinating a mock appointment; no real booking.');
+    if (!state.commitment.evidence.report)
+        return tr('ما زالت تفاصيل العودة من الجهة التخصصية ناقصة.', 'Specialist feedback is not fully available.');
+    if (!state.commitment.evidence.reviewed)
+        return tr('نتيجة المراجعة تحتاج حكم طبيب الأسرة.', 'Family physician review is required.');
+    if (!state.commitment.evidence.communicated)
+        return tr('التقرير مُراجع، لكن إبلاغ الشخص لم يُسجل بعد.', 'Report reviewed but person communication is not yet recorded.');
+    return tr('تمت متابعة خطوة محددة بدليل. لا يثبت ذلك تحسن الحالة الصحية.', 'A specific follow-up is documented; this does not prove health improvement.');
+}
+const roleLabels = { person: ['الشخص', 'Person'], clinician: ['طبيب الأسرة', 'Family physician'], coordinator: ['منسق الرعاية', 'Care coordinator'], proxy: ['مفوض الأسرة', 'Family delegate'], quality: ['السلامة والجودة', 'Safety & quality'], research: ['الباحث', 'Evaluator'] };
+const pageLabels = {
+    today: ['رعايتي اليوم', 'My care today', 'heart'], story: ['قصتي الصحية', 'My health story', 'book'], plan: ['خطتي المشتركة', 'My shared plan', 'clipboard'], team: ['فريقي ورعايتي', 'My care team', 'users'], privacy: ['الأسرة والخصوصية', 'Family & privacy', 'shield'],
+    continuity: ['موجز الاستمرارية', 'Continuity brief', 'activity'], journey: ['رحلة المتابعة', 'Care journey', 'network'], sources: ['مصدر الرعاية', 'Source assurance', 'layers'], audit: ['سجل التدقيق', 'Audit trail', 'file'], research: ['التقييم والقياس', 'Evaluation', 'chart'], lab: ['مختبر التجربة', 'Scenario lab', 'spark'], intelligence: ['ذكاء الرعاية', 'Care intelligence', 'spark']
+};
+function pageButton(page) { let [ar, en, i] = pageLabels[page]; return `<button class="nav-link ${state.page === page ? 'active' : ''}" type="button" data-nav="${page}" aria-current="${state.page === page ? 'page' : 'false'}">${icon(i, 19)}<span>${h(tr(ar, en))}</span>${state.page === page ? '<i></i>' : ''}</button>`; }
+function side() { return `<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-glyph"><span>F</span><span class="brand-point"></span></div><div><b>family<span>care</span></b><small>CONTINUITY, WITH HUMANITY</small></div></div><div class="side-overline">${h(tr('مساحة الرعاية', 'CARE SPACE'))}</div><nav aria-label="${h(tr('التنقل الرئيسي', 'Main navigation'))}" class="nav-stack">${NAV[state.role].filter(x => x !== 'lab').map(pageButton).join('')}</nav><div class="side-fill"></div><div class="side-divider"></div>${pageButton('lab')}<div class="side-note"><span class="tiny-lamp"></span><div><strong>${h(tr('تجربة غير سريرية', 'Non-clinical demo'))}</strong><p>${h(tr('بيانات اصطناعية فقط · لا ترسل معلومات حقيقية', 'Synthetic data only · No real health data'))}</p></div></div></aside>`; }
+function header() { return `<header class="topbar"><div class="crumb"><span>${h(tr('منظومة طب الأسرة', 'Family medicine'))}</span>${icon('chevron', 13)}<strong>${h(tr(...pageLabels[state.page].slice(0, 2)))}</strong></div><div class="top-actions"><button class="icon-btn shortcut" title="${h(tr('انتقال سريع', 'Quick navigation'))} · ⌘K" type="button" data-command="1">${icon('search', 18)}<span class="keyboard-hint">⌘K</span></button><select aria-label="${h(tr('اختيار دور المحاكاة', 'Select simulated role'))}" class="role-select" data-role>${ROLES.map(r => `<option value="${r}" ${state.role === r ? 'selected' : ''}>${h(tr(...roleLabels[r]))}</option>`).join('')}</select><button class="icon-btn" title="${h(tr('تبديل اللغة', 'Change language'))}" aria-label="${h(tr('تبديل اللغة', 'Change language'))}" type="button" data-act="language">${icon('globe', 17)}<span class="lang-label">${state.locale === 'ar' ? 'EN' : 'ع'}</span></button><button class="icon-btn" title="${h(tr('الوضع النهاري والليلي', 'Light/dark theme'))}" aria-label="${h(tr('تبديل الوضع', 'Toggle theme'))}" type="button" data-act="theme">${icon(state.theme === 'light' ? 'moon' : 'sun', 18)}</button><button class="icon-btn textsize" title="${h(tr('تكبير النص', 'Increase text size'))}" type="button" data-act="font">A<span>+</span></button></div></header>`; }
+function eyebrow(t) { return `<div class="eyebrow">${h(t)}</div>`; }
+function heading(title, detail, ey = 'FAMILY CARE / CONTINUITY') { return `<div class="page-heading">${eyebrow(ey)}<h1>${h(title)}</h1><p>${h(detail)}</p></div>`; }
+function personToday() {
+    const decision = state.personDecision;
+    const c = state.commitment;
+    const banner = decision === 'pending' ? `<button class="btn primary" type="button" data-nav="plan">${h(tr('افهم خطتك واتخذ قرارك', 'Review your shared plan'))} ${icon('arrowRight', 16)}</button>` : c?.evidence.communicated ? button(tr('أؤكد أنني فهمت التحديث', 'I understand the update'), 'understand', 'primary', c.evidence.understanding === 'acknowledged' ? 'disabled' : '') : `<button class="btn primary" data-nav="plan" type="button">${h(tr('عرض الخطة المشتركة', 'View shared plan'))} ${icon('arrowRight', 16)}</button>`;
+    return `<section class="hero patient-hero"><div class="hero-copy">${eyebrow(tr('اليوم · رحلة صحية واحدة', 'TODAY · ONE CARE JOURNEY'))}<h1>${h(tr('صحتك قصة مستمرة، وليست زيارة عابرة.', 'Your care is a continuing story.'))}</h1><p>${h(tr('نفهم ما يهمك، نربطك بفريقك، ونوضح ما تقرر وما تحقق بالفعل — دون إغراقك بالتفاصيل.', 'Know what matters, who supports you, and what has actually happened — without information overload.'))}</p><div class="hero-actions">${banner}<button type="button" class="btn subtle-light" data-nav="team">${h(tr('من معي؟', 'Who supports me?'))}</button></div></div><div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><div class="hero-art-center">${icon('heart', 34)}<span>CARE<br>OVER TIME</span></div></div><div class="hero-index">01 / 03</div></section>
+ <div class="patient-content-layout"><div class="main-stream">
+  ${sectionOver(tr('ما الذي يهمك الآن؟', 'WHAT MATTERS NOW'), tr('الخطوة التالية', 'The next step'))}
+  <article class="feature-action"><div class="feature-rail"></div><div class="feature-main"><div class="feature-top">${tag(tr('رحلة إحالة غير عاجلة · محاكاة', 'Non-urgent referral · Demo'), 'soft')}${icon('arrowRight', 20)}</div><h2>${h(stage())}</h2><p>${h(primaryHint())}</p><div class="feature-bottom"><div>${icon('shield', 17)}<span>${h(tr('لا توجد متابعة أو مواعيد حقيقية', 'No live medical service or booking'))}</span></div><button type="button" class="text-link" data-nav="plan">${h(tr('التفاصيل والخطة', 'Details and plan'))}${icon('arrowRight', 15)}</button></div></div></article>
+  ${sectionOver(tr('رؤية أوسع للرعاية', 'CARE BEYOND ONE VISIT'), tr('كل شيء مرتبط بسياقك', 'Your care, in context'))}
+  <div class="editorial-links"><button data-nav="story" type="button"><span class="editorial-icon">${icon('book', 22)}</span><span><strong>${h(tr('قصتي الصحية', 'My health story'))}</strong><small>${h(tr('الحقائق والتغيرات والمصادر، لا مجرد ملفات متناثرة', 'Facts, changes and provenance — not loose documents'))}</small></span>${icon('arrowRight', 18)}</button><button data-nav="team" type="button"><span class="editorial-icon">${icon('users', 22)}</span><span><strong>${h(tr('فريقي ورعايتي', 'My care team'))}</strong><small>${h(tr('من المسؤول وما حدود تواصله؟', 'Who supports me and within what hours?'))}</small></span>${icon('arrowRight', 18)}</button><button data-nav="privacy" type="button"><span class="editorial-icon">${icon('shield', 22)}</span><span><strong>${h(tr('دائرة أسرتي وخصوصيتي', 'My family circle & privacy'))}</strong><small>${h(tr('المساعدة بتفويض محدد، وليس بالقرابة وحدها', 'Sharing based on permission, not kinship alone'))}</small></span>${icon('arrowRight', 18)}</button></div>
+ </div><aside class="patient-aside"><div class="aside-overline">${h(tr('علاقة الرعاية', 'YOUR CARE RELATIONSHIP'))}</div><div class="care-team-portrait"><div class="portrait-mark">${icon('stethoscope', 26)}</div><h3>${h(tr('طبيب الأسرة', 'Family physician'))}</h3><p>${h(tr('الطبيب المرجعي للحالة الاصطناعية', 'Designated mock clinician'))}</p><span class="subtle-separator"></span><div class="team-row"><span>${icon('checkCircle', 16)}${h(tr('معرفة مستمرة', 'Ongoing context'))}</span><span>${icon('clock', 16)}${h(tr('ساعات محددة', 'Defined hours'))}</span></div></div><div class="aside-callout">${icon('info', 18)}<p>${h(tr('لديك حق الاستفسار أو التأجيل أو الرفض بعد المناقشة. هذا النموذج لا يقدم خدمة طبية فعلية.', 'You may ask questions, defer, or decline after discussion. This is not a live care service.'))}</p></div></aside></div>`;
+}
+function sectionOver(eye, title) { return `<div class="section-title"><div><span>${h(eye)}</span><h2>${h(title)}</h2></div></div>`; }
+function healthStory() {
+    return `${heading(tr('قصتي الصحية', 'My health story'), tr('سياق صحي متصل، مع مصدر كل معلومة ودرجة التحقق منها، دون تخمين التفاصيل المجهولة.', 'A longitudinal view with provenance and uncertainty, without inventing missing medical facts.'), 'HEALTH STORY / PROVENANCE')}
+ <div class="split-layout"><div class="surface sheet"><div class="surface-head"><h2>${h(tr('ماذا نعرف حتى الآن؟', 'What is known?'))}</h2>${tag(tr('بيانات اصطناعية', 'Synthetic facts'), 'soft')}</div><div class="health-timeline">${state.facts.map((f, i) => `<div class="health-fact"><span class="story-track"><i class="story-dot ${f.provenance.verification}"></i></span><div><div class="fact-meta"><span class="fact-label">${h(tr('سياق صحي', 'Health context'))} ${i + 1}</span>${tag(f.provenance.verification === 'verified' ? tr('راجعه مصدر معتمد بالمحاكاة', 'Mock source verified') : f.provenance.verification === 'conflict' ? tr('تعارض: مراجعة بشرية', 'Conflict: human review') : tr('معلومة يذكرها الشخص', 'Person-reported'), f.provenance.verification === 'conflict' ? 'warn' : 'neutral')}</div><h3>${h(tr(f.ar, f.en))}</h3><p>${h(tr('المصدر', 'Source'))}: <b dir="ltr">${h(f.provenance.source)}</b> · ${h(tr('وقت الحدث', 'Event'))}: <span dir="ltr">2026-11-24</span></p></div></div>`).join('')}</div></div><aside class="surface accent-surface"><div class="aside-overline">PROVENANCE FIRST</div>${icon('shield', 28)}<h3>${h(tr('المعلومة الموثوقة أفضل من ملف ضخم', 'Trust matters more than record volume'))}</h3><p>${h(tr('لا تُحسم اختلافات الأدوية أو الهوية تلقائيًا. تُعرض المصادر متجاورةً حتى يراجعها شخص مخوّل.', 'Medication and identity conflicts must be reviewed by authorized people, not silently merged.'))}</p>${button(tr('عرض موجز الطبيب', 'See clinician brief'), 'goClinician', 'secondary')}</aside></div>`;
+}
+function planPage() {
+    const accepted = state.personDecision === 'accepted', refused = state.personDecision === 'refused_informed';
+    return `${heading(tr('خطتي المشتركة', 'My shared care plan'), tr('ما الذي يهم الشخص؟ ما القرار المخوّل؟ ما الذي يحتاج إلى متابعة؟', 'What matters to the person, what was authorized, and what requires follow-through?'), 'SHARED CARE PLAN / PLAN-001')}
+ <div class="plan-columns"><section class="plan-narrative"><div class="plan-kicker">${icon('heart', 17)}${h(tr('هذا ما يهمني', 'WHAT MATTERS TO ME'))}</div><h2>${h(tr('أريد أن أفهم خطتي وأتمكن من اتخاذ الخطوة التالية دون ارتباك.', 'I want to understand my plan and take the next step without confusion.'))}</h2><p>${h(tr('هذا الهدف تعليمي في بيانات المحاكاة، وليس وصفًا لتشخيص أو توصية فردية.', 'This is a synthetic user goal, not a diagnosis or individualized medical advice.'))}</p><div class="hairline"></div><div class="plan-small-title">${h(tr('الخطة المقترحة في المثال', 'PROPOSED MOCK PLAN'))}</div><h3>${h(tr('مراجعة تخصصية روتينية غير عاجلة', 'Routine non-urgent specialist review'))}</h3><p>${h(tr('وردت الخطوة ضمن خطة افتراضية. تحتاج إلى قبول الشخص وقرار من ممارس مخوّل قبل المتابعة التشغيلية.', 'The step is proposed in a mock plan. Person agreement and clinician authorization precede operational follow-through.'))}</p><div class="plan-state-row"><span>${icon('user', 16)}${h(tr('مشاركة الشخص', 'Person'))}</span>${tag(refused ? tr('رفض مستنير موثق', 'Refusal documented') : accepted ? tr('سُجّل القبول', 'Agreed') : state.personDecision === 'refusal_requested' ? tr('مناقشة رفض', 'Refusal requested') : tr('بانتظار الاختيار', 'Decision pending'), accepted ? 'success' : 'warn')}</div><div class="plan-state-row"><span>${icon('stethoscope', 16)}${h(tr('قرار الطبيب', 'Clinician authorization'))}</span>${tag(state.planApproved ? tr('معتمد بالمحاكاة', 'Authorized in demo') : tr('لم يعتمد بعد', 'Not yet authorized'), state.planApproved ? 'success' : 'neutral')}</div>${state.role === 'person' ? `<div class="plan-actions">${button(tr('أوافق على متابعة الخطوة الافتراضية', 'Agree to mock next step'), 'ackPlan', 'primary', state.personDecision !== 'pending' ? 'disabled' : '')}${button(tr('أطلب مناقشة الرفض', 'Request a refusal discussion'), 'refusePlan', 'secondary', state.personDecision !== 'pending' ? 'disabled' : '')}</div>` : ''}
+ </section><aside class="plan-aside"><div class="surface sheet"><h3>${h(tr('هل توجد صعوبة؟', 'Is there an obstacle?'))}</h3><p>${h(tr('ليس مطلوبًا من الشخص تفسير صعوبة التنفيذ وحده. أبلغ الفريق بما يهمك.', 'The person can explain a difficulty without needing to solve it alone.'))}</p>${state.role === 'person' ? `<label class="form-label" for="barrier">${h(tr('اختر عائقًا في المحاكاة', 'Choose a synthetic barrier'))}</label><select class="field" id="barrier" data-barrier><option value="none" ${state.barrier === 'none' ? 'selected' : ''}>${h(tr('لا يوجد عائق مسجل', 'No barrier reported'))}</option><option value="transport" ${state.barrier === 'transport' ? 'selected' : ''}>${h(tr('صعوبة الوصول أو النقل', 'Travel / access'))}</option><option value="cost" ${state.barrier === 'cost' ? 'selected' : ''}>${h(tr('عائق مالي', 'Cost'))}</option><option value="clarification" ${state.barrier === 'clarification' ? 'selected' : ''}>${h(tr('أحتاج إلى شرح أوضح', 'Need clearer explanation'))}</option></select>` : tag(state.barrier === 'none' ? tr('لا يوجد عائق مسجل', 'No reported barrier') : tr('يوجد عائق يحتاج تنسيقًا', 'Barrier reported'), 'warn')}</div>${note(tr('الخطة ليست وصفة آلية', 'Not an automated medical order'), tr('القرار الطبي يصدر عن ممارس مخوّل، والرفض المستنير لا يُحسب تقصيرًا.', 'Clinical decisions require a licensed professional; informed refusal is not noncompliance.'))}</aside></div>`;
+}
+function careTeam() {
+    return `${heading(tr('فريقي ورعايتي', 'My care team'), tr('علاقة مهنية مستمرة مع مسؤوليات واضحة وحدود خدمة صادقة.', 'A longitudinal care relationship with clear responsibility and honest coverage boundaries.'), 'CARE RELATIONSHIP / TEAM')}
+ <div class="team-grid"><article class="team-profile"><div class="team-initial">${icon('stethoscope', 32)}</div><div class="eyebrow">LEAD CLINICIAN · SYNTHETIC</div><h2>${h(tr('طبيب الأسرة الافتراضي', 'Synthetic family physician'))}</h2><p>${h(tr('يتولى اتخاذ القرار السريري المخوّل في هذا المثال ويعود إليه تقرير المتابعة.', 'Authorizes the mock clinical plan and reviews returned specialist feedback.'))}</p>${tag(tr('صلة رعاية مستمرة', 'Ongoing relationship'), 'soft')}</article><article class="team-profile"><div class="team-initial alt">${icon('users', 32)}</div><div class="eyebrow">COORDINATION · SYNTHETIC</div><h2>${h(tr('منسق الرعاية الافتراضي', 'Synthetic care coordinator'))}</h2><p>${h(tr('يقبل مسؤولية المتابعة التشغيلية وينسق مع الجهة، دون اتخاذ قرار علاجي.', 'Accepts operational follow-up and coordinates without clinical decision authority.'))}</p>${tag(state.commitment?.accepted ? tr('قبل المسؤولية', 'Accepted ownership') : tr('لم تُقبل المسؤولية بعد', 'Ownership not accepted'), state.commitment?.accepted ? 'success' : 'warn')}</article></div>
+ <div class="surface sheet coverage"><div>${icon('clock', 22)}<h3>${h(tr('حدود الاستجابة وساعات الخدمة', 'Coverage and response boundaries'))}</h3><p>${h(tr(state.careTeam.serviceHoursAr, state.careTeam.serviceHoursEn))}</p></div>${tag(tr('لا توجد خدمة متاحة 24/7', 'No 24/7 monitoring'), 'warn')}</div>`;
+}
+function privacyPage() {
+    if (state.role === 'proxy')
+        return `${heading(tr('حدود تفويضي', 'My delegated access'), tr('يمكنك الاطلاع على ما أذن به الشخص فقط. لا تمنح القرابة وصولًا عامًا.', 'Family ties do not grant general medical access.'), 'PERMISSION / PROXY')}${isProxyAllowed(state) ? `<div class="surface sheet"><h2>${h(tr('صلاحية محدودة نشطة', 'Limited access active'))}</h2><p>${h(tr('المتاح: الخطوة التالية وتنسيق المواعيد فقط. السجل الدوائي والنتائج الخاصة غير متاحة.', 'You may view only the next step and appointment logistics, not private health facts or reports.'))}</p></div>` : note(tr('لا توجد صلاحية نشطة', 'No active permission'), tr('تم سحب التفويض أو لم يُمنح. لا يمكن رؤية تفاصيل الرعاية.', 'Delegation has been revoked or was not granted.'), 'danger')}`;
+    return `${heading(tr('الأسرة والخصوصية', 'Family & privacy'), tr('المساعدة حق محدد النطاق والمدة. القرابة وحدها ليست إذنًا، ويمكن سحب التفويض.', 'Share only what is needed, for the intended purpose, with the right to revoke.'), 'CONSENT / PURPOSE-BOUND ACCESS')}
+ <div class="privacy-layout"><div class="surface sheet"><div class="surface-head"><h2>${h(tr('تفويض المواعيد والخطوة التالية', 'Appointments & next-step delegation'))}</h2>${tag(isProxyAllowed(state) ? tr('نشط', 'Active') : tr('غير نشط', 'Inactive'), isProxyAllowed(state) ? 'success' : 'neutral')}</div><p class="lede">${h(tr('يظهر للمفوض ما يلزم لتنسيق المواعيد فقط، وليس الأدوية أو جميع الفحوص أو الملفات.', 'The delegate only sees appointment and next-step details, never a blanket health-record view.'))}</p><div class="privacy-term"><span>${h(tr('النطاق', 'Scope'))}</span><b>${h(tr('المواعيد والخطوة التالية', 'Appointments and next step'))}</b></div><div class="privacy-term"><span>${h(tr('انتهاء المدة التجريبية', 'Mock expiration'))}</span><b dir="ltr">2026-12-31</b></div><div class="privacy-term"><span>${h(tr('السحب', 'Revocation'))}</span><b>${h(state.proxy.revokedAt || tr('لم يُسحب', 'Not revoked'))}</b></div>${state.role === 'person' ? `<div class="plan-actions">${isProxyAllowed(state) ? button(tr('سحب التفويض الآن', 'Revoke access now'), 'revokeProxy', 'danger') : button(tr('منح تفويض محدود', 'Grant limited permission'), 'grantProxy', 'primary')}</div>` : ''}</div><aside class="surface pale-sheet">${icon('lock', 32)}<h3>${h(tr('الخصوصية ليست خيار شكل', 'Privacy is structural'))}</h3><p>${h(tr('في التشغيل الحقيقي يتطلب الاطلاع هوية مستقلة، وسجلات قراءة وكتابة، وسياسات صلاحيات خاضعة للقانون. تبديل الدور هنا محاكاة فقط وليس حماية بيانات.', 'Production requires independently verified identity, audited access and purpose policies. Demo role switching is not security.'))}</p></aside></div>`;
+}
+function continuity() {
+    let unresolved = state.facts.filter(f => f.provenance.verification === 'conflict');
+    return `${heading(tr('موجز الاستمرارية', 'Continuity brief'), tr('ما تغيّر؟ ما مصدره؟ وما الذي يحتاج حكم الطبيب الآن؟', 'What changed, what supports it, and what requires clinical judgment?'), 'CLINICIAN / CONTINUITY BRIEF')}
+ <div class="clinician-banner"><div>${eyebrow(tr('حالة شخص اصطناعي', 'SYNTHETIC PERSON CONTEXT'))}<h2>${h(tr('ما الذي يستحق المراجعة اليوم؟', 'What deserves review today?'))}</h2><p>${h(tr('خطوة إحالة روتينية غير عاجلة؛ هدف الشخص أن يفهم خياراته وينفذ ما يقدر عليه.', 'Routine non-urgent referral; person values clarity and feasible next steps.'))}</p></div><div class="clinician-symbol">${icon('stethoscope', 38)}</div></div>
+ <div class="split-layout"><section class="surface sheet"><div class="surface-head"><h2>${h(tr('المعلومات التي تتطلب انتباهًا', 'Review before deciding'))}</h2>${tag(`${unresolved.length} ${tr('تعارض اصطناعي', 'mock conflict')}`, 'warn')}</div><div class="clinician-observation"><span class="observation-num">01</span><div><h3>${h(tr('تعارض في سجل الأدوية', 'Medication list discrepancy'))}</h3><p>${h(tr('مصدران اصطناعيان لا يتطابقان. لا تُستنتج جرعة أو وصفة من هذا الاختلاف.', 'Two mock sources differ. No dose or prescription is inferred.'))}</p></div></div><div class="clinician-observation"><span class="observation-num">02</span><div><h3>${h(tr('اختيار الشخص والخطة', 'Person preference and plan'))}</h3><p>${h(state.personDecision === 'accepted' ? tr('أبدى الشخص رغبته في متابعة الخطة الافتراضية.', 'Person agreed to the synthetic plan.') : state.personDecision === 'refusal_requested' ? tr('طلب الشخص توثيق رفضه؛ يحتاج إلى مناقشة بشرية.', 'Person requested a refusal discussion.') : state.personDecision === 'refused_informed' ? tr('تم توثيق رفض مستنير بالمحاكاة.', 'Mock informed refusal documented.') : tr('لا يوجد قبول موثق بعد.', 'Person agreement is not yet recorded.'))}</p></div></div>${state.source[0].identity === 'conflict' ? note(tr('تعارض هوية حاجز', 'Blocking identity conflict'), tr('تُجمّد متابعة الحدث حتى يراجع المختص الهوية.', 'No progression until an authorized human resolves the identity. '), 'danger') : ''}
+ <div class="plan-actions">${state.personDecision === 'accepted' && !state.planApproved && state.source[0].identity === 'matched' ? button(tr('اعتماد إحالة اصطناعية غير عاجلة', 'Authorize synthetic routine referral'), 'authorizePlan', 'primary') : ''}${state.personDecision === 'refusal_requested' ? button(tr('توثيق رفض مستنير بالمحاكاة', 'Document mock informed refusal'), 'documentRefusal', 'secondary') : ''}${state.source[0].identity === 'conflict' ? button(tr('حل تعارض الهوية بالمحاكاة', 'Simulate identity reconciliation'), 'resolveIdentity', 'secondary') : ''}${state.commitment?.evidence.report && !state.commitment?.evidence.reviewed ? button(tr('مراجعة تقرير التخصص الاصطناعي', 'Review mock specialist report'), 'reviewReport', 'primary') : ''}${state.commitment?.evidence.reviewed && !state.commitment?.evidence.communicated ? button(tr('توثيق إبلاغ محاكى', 'Record simulated communication'), 'communicate', 'primary') : ''}${state.commitment?.work === 'closed_verified' ? button(tr('إعادة فتح الخطوة مع بقاء السجل', 'Reopen step and preserve audit'), 'reopen', 'secondary') : ''}</div></section>
+ <aside class="continuity-side"><div class="surface sheet"><h3>${h(tr('سياق زمني', 'Longitudinal context'))}</h3><div class="mini-timeline"><div><i></i><b>${h(tr('الزيارة السابقة', 'Previous visit'))}</b><small>2026-11-24</small></div><div><i></i><b>${h(tr('حدث إحالة روتينية', 'Routine referral event'))}</b><small>2026-11-29</small></div><div><i></i><b>${h(stage())}</b><small>${h(tr('الحالة الآن', 'Current state'))}</small></div></div></div><div class="surface ai-panel"><div class="ai-header">${icon('spark', 19)}<strong>${h(tr('مساعدة سياقية — مسودة فقط', 'Contextual assistance — draft only'))}</strong></div><p>${h(tr('الملخصات الآلية لا تكتب في سجل الشخص ولا تُعتمد دون مراجعة.', 'AI drafts cannot alter records or authorize care.'))}</p>${state.scenario === 'S05' && state.ai.enabled && state.ai.draftStatus === 'available' ? `<div class="ai-draft">${h(tr('مسودة تتضمن دواءً لم يرد في المصدر — خطأ متعمد للاختبار.', 'Draft mentions a medication absent from source — deliberate test error.'))}</div>${button(tr('رفض المسودة وتسجيل السبب', 'Reject hallucinated draft'), 'rejectAI', 'danger')}` : state.scenario === 'S05' && state.ai.draftStatus === 'rejected' ? tag(tr('رُفضت المسودة وسُجل ذلك', 'Draft rejected and audited'), 'success') : tag(state.ai.enabled ? tr('لا توجد مسودة مطلوبة الآن', 'No draft needed now') : tr('المساعدة معطلة', 'AI assistance disabled'), 'neutral')}</div></aside></div>`;
+}
+function journey() {
+    const c = state.commitment, ev = c?.evidence, blockers = closureBlockers(state);
+    const steps = [
+        [tr('قرار الطبيب وموافقة الشخص', 'Clinical authorization & person agreement'), tr('لا ينشأ التزام دون قرار مخوّل', 'No commitment without authorized decision'), state.planApproved && state.personDecision === 'accepted'],
+        [tr('قبول المسؤولية', 'Ownership acceptance'), tr('الإسناد لا يعني القبول', 'Assignment is not acceptance'), !!c?.accepted],
+        [tr('تأكيد الحجز', 'Booking acknowledgment'), tr('الحجز ليس حضورًا', 'Booking is not attendance'), !!ev?.booking],
+        [tr('إثبات الحضور', 'Attendance evidence'), tr('تأكيد اصطناعي من جهة خارجية', 'Synthetic provider acknowledgment'), !!ev?.attendance],
+        [tr('عودة التقرير', 'Specialist report returned'), tr('تقرير غير مراجع عند الاستلام', 'Report awaits review'), !!ev?.report],
+        [tr('مراجعة الطبيب', 'Clinician review'), tr('لا اعتماد من رافع الدليل نفسه', 'Not self-approved by uploader'), !!ev?.reviewed],
+        [tr('إبلاغ الشخص', 'Communication recorded'), tr('فهم الشخص يقاس بصورة منفصلة', 'Understanding measured separately'), !!ev?.communicated]
+    ];
+    let nextAction = '';
+    if (state.role === 'coordinator') {
+        if (!c && state.planApproved)
+            nextAction = button(tr('إنشاء التزام من الخطة والحدث', 'Create care commitment'), 'create', 'primary');
+        else if (c && !c.accepted)
+            nextAction = button(tr('قبول مسؤولية المتابعة', 'Accept follow-up responsibility'), 'accept', 'primary');
+        else if (c && !ev?.booking)
+            nextAction = button(tr('محاكاة استلام تأكيد حجز', 'Simulate booking acknowledgment'), 'book', 'primary');
+        else if (c && !ev?.attendance)
+            nextAction = button(tr('محاكاة استلام تأكيد حضور', 'Simulate attendance acknowledgment'), 'attendance', 'primary');
+        else if (c && !ev?.report)
+            nextAction = button(tr('محاكاة وصول تقرير التخصص', 'Simulate returned specialist report'), 'report', 'primary');
+        else if (c?.work === 'closed_verified')
+            nextAction = tag(tr('أُغلقت هذه الخطوة فقط بدليل مراجع', 'This specific step closed with evidence'), 'success');
+        else
+            nextAction = blockers.length ? button(tr('محاولة إغلاق متابعة محددة', 'Attempt close a specific follow-up'), 'attemptClose', 'primary') : button(tr('إغلاق هذه المتابعة بدليل مراجع', 'Close this follow-up with reviewed evidence'), 'close', 'primary');
+    }
+    return `${heading(tr('رحلة المتابعة', 'Care follow-through'), tr('هذا هو موضع محرك V2.1 الصحيح: داخل خطة إنسان وقرار طبي مخوّل، لا كمنصة مهام مستقلة.', 'Operational assurance belongs within a person’s plan and clinician-authorized care.'), 'CARE JOURNEY / NON-URGENT REFERRAL')}
+ <div class="journey-layout"><section class="surface sheet"><div class="surface-head"><div><h2>${h(tr('من القرار إلى الفعل الموثق', 'From decision to evidenced follow-through'))}</h2><p class="subtle-copy">${h(tr('كل محطة تختلف عن التي تليها، ولا يُعد الحجز أو الحضور إنجازًا للرعاية كلها.', 'Booking, attendance, report review and communication are distinct.'))}</p></div>${tag(c ? c.work === 'closed_verified' ? tr('أُغلقت خطوة بدليل', 'Step verified') : tr('متابعة جارية', 'Follow-up active') : tr('لم يُنشأ التزام بعد', 'Not yet created'), c?.work === 'closed_verified' ? 'success' : 'warn')}</div><div class="journey-steps">${steps.map((st, i) => `<div class="journey-step ${st[2] ? 'done' : 'pending'}"><div class="step-indicator">${st[2] ? icon('check', 16) : String(i + 1).padStart(2, '0')}</div><div><strong>${h(st[0])}</strong><small>${h(st[1])}</small></div>${tag(st[2] ? tr('موثق بالمحاكاة', 'Mock documented') : tr('غير مثبت', 'Unverified'), st[2] ? 'success' : 'neutral')}</div>`).join('')}</div></section><aside class="journey-aside"><div class="surface sheet"><div class="aside-overline">NEXT RESPONSIBLE ACTION</div><h3>${h(tr('من عليه التحرك الآن؟', 'Who should act next?'))}</h3><p>${h(stage())}</p><div class="hairline"></div>${nextAction || note(tr('ليس دورك الحالي', 'Outside your current role'), tr('انتقل إلى الدور المصرح به داخل المحاكاة.', 'Switch to the permitted simulated role.'))}${state.role === 'coordinator' && c?.accepted && c.work !== 'closed_verified' ? `<div class="minor-action">${button(tr('اختبر منع الإغلاق الآن', 'Test blocked closure now'), 'attemptClose', 'secondary')}</div>` : ''}</div><div class="surface soft-panel"><div class="aside-overline">ASSURANCE · ILLUSTRATIVE</div><div class="big-level">${illustrativeLevel(state)}</div><p>${h(tr('مستوى توضيحي فقط؛ ليس حكمًا مستقلًا ولا دليلًا على تحسن الصحة.', 'Illustrative only; not independent adjudication or health benefit.'))}</p><div class="hairline"></div><h4>${h(tr('شروط الإغلاق الناقصة', 'Missing closure conditions'))}</h4><ul class="blocker-list">${(blockers.length ? blockers : ['none']).slice(0, 6).map(x => `<li>${h(tr(blockerLabels[x]?.[0] || x, blockerLabels[x]?.[1] || x))}</li>`).join('')}</ul></div></aside></div>`;
+}
+const blockerLabels = { no_commitment: ['لم يُنشأ التزام بعد', 'No commitment created'], person_decision: ['مشاركة الشخص غير معتمدة', 'Person decision pending'], clinical_authority: ['قرار الطبيب غير معتمد', 'Clinical authorization missing'], identity: ['تعارض في الهوية', 'Identity conflict'], ownership: ['لم تُقبل المسؤولية', 'Ownership not accepted'], booking: ['لا يوجد حجز موثق', 'Booking unconfirmed'], attendance: ['لا يوجد دليل حضور', 'Attendance unverified'], returned_report: ['لم يعد تقرير الاختصاصي', 'Specialist report not received'], clinical_review: ['التقرير لم يراجعه الطبيب', 'Clinician has not reviewed report'], communication: ['لم يوثق إبلاغ الشخص', 'Communication not documented'], permission: ['هذا الإجراء خارج صلاحية الدور', 'Action not permitted for role'], invalid_state: ['الإجراء لا يتوافق مع الحالة الحالية', 'Action does not apply to current state'], already_done: ['الإجراء سُجل سابقًا', 'Already recorded'], not_received: ['الحدث لم يصل المنصة', 'Event not ingested'], not_communicated: ['لم يتم تسجيل الإبلاغ بعد', 'Update not communicated'], no_gap: ['لا توجد فجوة غير مستوعبة', 'No outstanding gap'], unknown_action: ['إجراء غير معروف', 'Unknown action'] };
+function sources() {
+    const m = sourceMetrics(state);
+    return `${heading(tr('المصدر والتحقق المستقل', 'Source & independent assurance'), tr('ما صدر في الأصل لا يختفي من القياس إذا فشلت المنصة في استقباله. هذه أرقام اصطناعية.', 'Upstream events remain in the denominator even when the platform misses them. Synthetic counts.'), 'QUALITY / RECONCILIATION')}
+ <div class="source-summary"><div><span>${h(tr('أحداث مؤهلة في المصدر', 'Eligible upstream events'))}</span><strong>${m.eligible}</strong><small>${h(tr('مقام مستقل اصطناعي', 'Synthetic independent denominator'))}</small></div><div><span>${h(tr('وصل إلى المنصة', 'Ingested'))}</span><strong>${m.received}</strong><small>${h(tr('ليس بالضرورة مكتملًا', 'Not necessarily completed'))}</small></div><div><span>${h(tr('فجوات صامتة', 'Silent gaps'))}</span><strong>${m.missing}</strong><small>${h(tr('تبقى في المقام', 'Retained in denominator'))}</small></div><div><span>${h(tr('خطوات مغلقة بدليل', 'Steps closed with evidence'))}</span><strong>${m.verified}</strong><small>${h(tr('لا يثبت تحسن الصحة', 'Not proof of clinical benefit'))}</small></div></div>
+ <div class="split-layout"><section class="surface sheet"><div class="surface-head"><h2>${h(tr('مصالحة المصدر', 'Upstream reconciliation'))}</h2>${tag(tr('مصدر مستقل افتراضي', 'Synthetic upstream ledger'), 'soft')}</div><div class="table-scroller"><table class="source-table"><thead><tr><th>${h(tr('الحدث', 'Event'))}</th><th>${h(tr('صدر من المصدر', 'Upstream'))}</th><th>${h(tr('وصل للمنصة', 'Ingested'))}</th><th>${h(tr('حالة الالتزام', 'Follow-through'))}</th></tr></thead><tbody>${state.source.map(e => `<tr><td><code dir="ltr">${h(e.id)}</code></td><td>${tag(tr('مؤهل', 'Eligible'), 'success')}</td><td>${tag(e.received ? tr('وصل', 'Received') : tr('مفقود', 'Missing'), e.received ? 'success' : 'danger')}</td><td>${e.id === 'SRC-R1' ? h(stage()) : h(tr('لا التزام؛ فجوة تحتاج مراجعة', 'No commitment; review gap'))}</td></tr>`).join('')}</tbody></table></div><div class="action-inline">${state.source.some(e => !e.received) ? button(tr('استيعاب متأخر دون إنشاء التزام تلقائي', 'Simulate late ingestion'), 'reconcile', 'secondary') : ''}${button(tr('اختبار تكرار الحدث دون ازدواج', 'Test duplicate intake'), 'duplicate', 'ghost')}</div></section><aside class="surface sheet"><h3>${h(tr('العبء والذكاء المساعد', 'Workload & AI controls'))}</h3><div class="workload-value"><strong>${m.workload}</strong><span>${h(tr('دقيقة عمل اصطناعية — توضيحية فقط', 'Synthetic workload minutes — illustrative'))}</span></div>${button(tr('محاكاة زيادة العبء', 'Simulate higher workload'), 'increaseBurden', 'secondary')}<div class="hairline"></div><p class="subtle-copy">${h(tr('لا يُقاس نجاح المنصة بعدد الإغلاقات دون زمن الفريق وعبء الشخص والضرر والنتائج.', 'Closure counts alone do not establish value; burden and harm remain separate.'))}</p><div class="hairline"></div><div class="toggle-row"><span>${h(tr('المساعدة الاصطناعية', 'Mock AI assistance'))}</span>${button(state.ai.enabled ? tr('تعطيل', 'Disable') : tr('تشغيل', 'Enable'), 'toggleAI', 'secondary')}</div></aside></div>`;
+}
+function audit() {
+    return `${heading(tr('سجل التتبع', 'Audit trail'), tr('الأحداث لا تُمحى عند إعادة الفتح، والمصدر لا يتغير بمجرد تحديث الواجهة.', 'Actions are retained across corrections and reopenings.'), 'ASSURANCE / AUDIT')}
+ <section class="surface sheet"><div class="surface-head"><h2>${h(tr('الخط الزمني للإجراءات', 'Event history'))}</h2>${tag(`${state.audit.length} ${tr('حدثًا تجريبيًا', 'mock events')}`, 'soft')}</div>${state.audit.length ? `<div class="audit-list">${state.audit.map(a => `<div class="audit-row"><div class="audit-count">${String(a.step).padStart(2, '0')}</div><div><strong>${h(tr(a.ar, a.en))}</strong><small>${h(tr('الفعل', 'Action'))}: <code dir="ltr">${h(a.action)}</code> · ${h(tr('الدور', 'Role'))}: ${h(tr(...roleLabels[a.role] || ['النظام', 'System']))}</small></div></div>`).join('')}</div>` : note(tr('لا تغييرات بعد', 'No actions yet'), tr('ابدأ برحلة رعاية أو انتقل إلى أحد الأدوار لتنفيذ إجراء تجريبي.', 'Start the care journey to populate the audit trail.'))}</section>`;
+}
+function research() {
+    const m = sourceMetrics(state);
+    return `${heading(tr('التقييم والقياس', 'Evaluation & evidence'), tr('مؤشرات تعليمية مجردة من الهوية؛ لا تمثل بيانات مرضى أو نتائج علاجية.', 'De-identified synthetic example metrics; not patient outcomes.'), 'RESEARCH / READ-ONLY')}
+ <div class="research-hero"><div>${eyebrow('NO CAUSAL CLAIMS')}<h2>${h(tr('الأثر لا يُستنتج من إغلاق الأزرار.', 'Button completion does not establish health benefit.'))}</h2><p>${h(tr('نفصل موثوقية العملية عن فهم الشخص وسلامته، وعن عبء الأسرة والفريق وتكلفة الخدمة.', 'Process reliability, person understanding, safety, workload and cost require distinct measures.'))}</p></div>${icon('chart', 50)}</div>
+ <div class="research-metrics"><div><span>${h(tr('أحداث مصدرية مؤهلة', 'Source eligible events'))}</span><strong>${m.eligible}</strong></div><div><span>${h(tr('خطوات متحقق منها', 'Verified workflow steps'))}</span><strong>${m.verified}</strong></div><div><span>${h(tr('نتيجة صحية مثبتة', 'Validated health outcomes'))}</span><strong>—</strong></div></div>${note(tr('حدود الاستدلال', 'Interpretation limits'), tr('اختبارات المحاكاة والتحكم في الحالات لا تحل محل مقارنة ميدانية مع الرعاية المعتادة وبديل التنسيق البشري.', 'Prototype tests cannot replace a real-world comparison with usual care and active human coordination.'))}`;
+}
+function proxyToday() { return `${heading(tr('ما يُسمح لي بمساعدته', 'My limited care support'), tr('هذه النظرة لا تتضمن تفاصيل الملف الصحي.', 'This view never displays health records.'), 'FAMILY DELEGATE / PERMISSION-LIMITED')}${isProxyAllowed(state) ? `<div class="surface sheet"><h2>${h(tr('مساعدة في المواعيد والخطوة التالية', 'Appointments and next step only'))}</h2><p>${h(tr('المتاح الآن: وصف عام للخطوة التالية، دون معلومات أدوية أو نتائج أو تفاصيل تشخيص.', 'You can only view the generic next-step status, not medications or clinical reports.'))}</p>${note(tr('الخطوة الحالية', 'Current next step'), stage())}</div>` : note(tr('الوصول غير متاح', 'Access unavailable'), tr('لا توجد صلاحية قائمة لهذا الدور. يجب أن يختار الشخص منح تفويض محدود جديد.', 'No active delegation. Only the person can grant new access.'), 'danger')}`; }
+function lab() {
+    return `${heading(tr('مختبر التجربة', 'Scenario lab'), tr('اختبر سيناريوهات نجاح وفشل ببيانات اصطناعية. اختيار سيناريو جديد يعيد ضبط السجل الخاص به.', 'Switching scenarios resets the synthetic test case and its audit.'), 'TESTING / NON-CLINICAL DEMONSTRATION')}
+ <div class="lab-intro">${icon('info', 20)}<p>${h(tr('هذا المختبر مخصص لفحص التصميم، وليس غرفة تحكم طبية. تبديل الأدوار هنا ليس تسجيل دخول حقيقيًا، ولا يُسمح بإدخال بيانات أشخاص حقيقيين.', 'This is a design test bench, not a clinical control center. Role switching is not real authentication; do not enter real patient data.'))}</p></div>
+ <div class="scenario-grid">${SCENARIOS.map(id => `<button class="scenario-tile ${state.scenario === id ? 'picked' : ''}" data-scenario="${id}" type="button" aria-pressed="${state.scenario === id}"><span class="scenario-id">${id}</span><strong>${h(tr(...SCENARIO_TITLES[id]))}</strong><small>${h(state.scenario === id ? tr('السيناريو الحالي', 'Active scenario') : tr('ابدأ ببيانات ثابتة', 'Load deterministic fixture'))}</small></button>`).join('')}</div><div class="lab-actions">${button(tr('إعادة ضبط هذا السيناريو', 'Reset current scenario'), 'reset', 'secondary')}${button(tr('الانتقال إلى رحلة المتابعة', 'Open care journey'), 'goJourney', 'primary')}</div><div class="surface sheet" style="margin-top:18px"><h3>${h(tr('ماذا تختبر هذه المجموعة؟', 'What does this test set cover?'))}</h3><p>${h(tr('منع إغلاق بلا أدلة، مصدر مستقل، تعارض هوية، رفض مستنير، تفويض، توقف AI، ساعات العمل، زيادة عبء، إدخال مكرر، وRTL والوصول. لكل حالة وظائف قابلة للتفاعل لكن بعضها يركز على قيد واحد، ولا يمثل تكاملًا طبيًا فعليًا.', 'Blocks false closure, preserves upstream denominator, exercises conflict/refusal/revocation/AI/burden/duplicate rules and responsive modes. Scenarios are synthetic focused tests, not a real healthcare integration.'))}</p></div>`;
+}
+function studioBadge(status) { const title = status === 'demo' ? tr('محاكاة', 'Simulated') : status === 'design' ? tr('تصميم', 'Design') : status === 'future' ? tr('مستقبلي', 'Future') : tr('غير متاح', 'Not now'); return `<span class="ai-status ${status}">${h(title)}</span>`; }
+const studioTabs = [
+    { id: 'overview', ar: 'نظرة عامة', en: 'Overview', ic: 'spark' },
+    { id: 'companion', ar: 'المرافق الذكي', en: 'Companion', ic: 'message' },
+    { id: 'documents', ar: 'المستندات', en: 'Documents', ic: 'file' },
+    { id: 'medications', ar: 'الأدوية', en: 'Medications', ic: 'clipboard' },
+    { id: 'results', ar: 'النتائج', en: 'Results', ic: 'activity' },
+    { id: 'visits', ar: 'زيارة الطبيب', en: 'Visit brief', ic: 'book' },
+    { id: 'scenario', ar: 'المحاكاة', en: 'Simulator', ic: 'layers' },
+    { id: 'graph', ar: 'خريطة العلاقات', en: 'Knowledge map', ic: 'network' },
+    { id: 'control', ar: 'مركز التحكم', en: 'Agent catalogue', ic: 'shield' },
+    { id: 'models', ar: 'سجل النماذج', en: 'Models', ic: 'chart' }
+];
+function studioTabsUI() { return `<div class="studio-tabs" role="tablist" aria-label="${h(tr('مجالات الذكاء', 'Intelligence domains'))}">${studioTabs.filter(v => state.role !== 'quality' || v.id === 'control' || v.id === 'models').map(v => `<button type="button" class="studio-tab ${studioTab === v.id ? 'sel' : ''}" role="tab" aria-selected="${studioTab === v.id}" data-studio="${v.id}">${icon(v.ic === 'message' ? 'spark' : v.ic, 16)}<span>${h(tr(v.ar, v.en))}</span></button>`).join('')}</div>`; }
+function studioOverview() {
+    const diff = sourceDifference(), m = sourceMetrics(state);
+    return `<div class="studio-intro"><div><span class="studio-eyebrow">PERSONAL HEALTH INTELLIGENCE / V4</span><h2>${h(tr('من المعرفة إلى خطوة واضحة', 'From knowledge to a clear next step'))}</h2><p>${h(tr('تجربة ذكاء صحي سياقي مبنية على أمثلة موثقة. لا يوجد نموذج متصل أو تشخيص أو مراقبة مستمرة.', 'Contextual health intelligence using sourced demonstration examples. No connected model, diagnosis or continuous monitoring.'))}</p><div class="studio-signal">${icon('shield', 19)}<span>${h(tr('المصدر والقرار البشري يسبقان أي اقتراح', 'Source and human authority precede suggestions'))}</span></div></div><div class="studio-orbit"><span>CONTEXT</span><strong>CARE</strong><span>INTELLIGENCE</span></div></div>
+<div class="studio-grid studio-quick">
+ ${[["companion", tr('اسأل عن سياق رعايتك', 'Ask about your care'), tr('إجابات نمطية بمراجع واضحة', 'Template answers with citations'), 'spark'], ["documents", tr('افهم مستنداتك', 'Explore your documents'), tr('استخراج من ثلاثة مستندات اصطناعية', 'Three synthetic documents'), 'file'], ["visits", tr('استعد لزيارة الطبيب', 'Prepare for a visit'), tr('موجز قابل للتصدير مع مصادره', 'Exportable sourced mock brief'), 'book'], ["scenario", tr('جرّب سيناريو إداريًا', 'Explore a workflow scenario'), tr('زمن تنسيقي افتراضي، لا توقع صحي', 'Administrative delay, not health prediction'), 'layers']].map(([id, title, desc, ic]) => `<button class="studio-action" data-studio="${id}" type="button"><div class="studio-action-icon">${icon(ic, 23)}</div><strong>${h(title)}</strong><small>${h(desc)}</small><span class="studio-go">${h(tr('افتح', 'Open'))} ${icon('arrowRight', 14)}</span></button>`).join('')}</div>
+<div class="studio-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('موجز الاستمرارية اليوم', 'Today’s continuity brief'))}</span>${studioBadge('demo')}</div><h3>${h(stage())}</h3><p>${h(primaryHint())}</p>${studioPreference === 'detail' ? `<p>${h(tr('التفصيل: الموافقة على الخطة تختلف عن قرار الطبيب، وقرار الطبيب يختلف عن قبول المنسق، ويُراجع الدليل قبل إغلاق الخطوة.', 'Detail: person acknowledgement, clinical authorization, coordinator acceptance and verification are separate steps.'))}</p>` : ''}<div class="source-chips"><span>PERSON-SYN-A</span><span>PLAN-001</span><span>SRC-R1</span></div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('جودة البيانات التجريبية', 'Synthetic data quality'))}</span>${studioBadge('demo')}</div><div class="studio-number-row"><div><strong>${diff.documents}</strong><small>${h(tr('مستندات', 'Documents'))}</small></div><div><strong>${diff.conflicts}</strong><small>${h(tr('تعارض', 'Conflict'))}</small></div><div><strong>${m.missing}</strong><small>${h(tr('فجوة مصدر', 'Source gaps'))}</small></div></div><p>${h(tr('لا يجوز أن تتحول معلومة متعارضة إلى حقيقة لمجرد أن الذكاء لخصها.', 'A conflicting claim must not become fact merely because it was summarized.'))}</p></section></div>
+<div class="studio-panel ai-personalize"><div><strong>${h(tr('تخصيص تجربة الشرح', 'Explanation preference'))}</strong><p>${h(tr('تفضيل واجهة محلي ضمن التجربة؛ لا يتعلم النظام تاريخًا صحيًا حقيقيًا.', 'A local UI preference only; this demo does not learn real medical history.'))}</p></div><div class="studio-two-buttons"><button type="button" class="studio-choice ${studioPreference === 'concise' ? 'on' : ''}" data-pref="concise">${h(tr('مختصر', 'Concise'))}</button><button type="button" class="studio-choice ${studioPreference === 'detail' ? 'on' : ''}" data-pref="detail">${h(tr('تفصيلي', 'Detailed'))}</button></div></div>`;
+}
+function studioCompanion() { const topics = [{ id: 'visit', ar: 'ماذا أعرف قبل زيارة الطبيب؟', en: 'What do I know before my visit?' }, { id: 'plan', ar: 'ما حالة الخطة المشتركة؟', en: 'What is my shared plan status?' }, { id: 'meds', ar: 'هل هناك تعارض بالمصادر؟', en: 'Is there a source discrepancy?' }, { id: 'results', ar: 'كيف تُعرض النتائج؟', en: 'How are results displayed?' }, { id: 'family', ar: 'من يستطيع الاطلاع؟', en: 'Who has access?' }, { id: 'gaps', ar: 'ما الذي لم يصل للمنصة؟', en: 'What did not arrive?' }]; const m = demoSearch(studioTopic, state.locale); return `<div class="studio-split ai-chat-layout"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('أسئلة ضمن النطاق', 'Supported questions'))}</span>${studioBadge('demo')}</div><p class="studio-muted">${h(tr('اختر سؤالًا من أمثلة ثابتة. لا تُدخل معلومات طبية شخصية في نموذج الويب العام.', 'Choose a fixed sample question. Do not enter personal medical information in this public demonstration.'))}</p><div class="studio-query-list">${topics.map(t => `<button type="button" data-topic="${t.id}" class="studio-query ${studioTopic === t.id ? 'active' : ''}">${icon('arrowRight', 15)}${h(tr(t.ar, t.en))}</button>`).join('')}</div></section><section class="studio-panel studio-answer"><div class="studio-panel-head"><span>${h(tr('استجابة موثقة من بيانات نموذجية', 'Sourced demo answer'))}</span>${studioBadge('demo')}</div><div class="ai-assistant-avatar">${icon('spark', 27)}</div><h3>${h(tr(m.ar, m.en))}</h3><div class="source-block"><strong>${h(tr('المراجع المستخدمة', 'Evidence references'))}</strong><div class="source-chips">${m.sources.map(v => `<span>${h(v)}</span>`).join('')}</div></div><p class="studio-muted">${h(tr('إجابة حتمية مكتوبة ومراجعة مسبقًا؛ ليست تشغيلًا لنموذج لغوي.', 'Deterministic prewritten sample — no language model is being called.'))}</p></section></div>`; }
+function studioDocuments() { const doc = sampleDocs.find(d => d.id === studioDoc) || sampleDocs[0]; return `<div class="studio-split docs-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('مكتبة المصادر الافتراضية', 'Sample source library'))}</span>${studioBadge('demo')}</div><p class="studio-muted">${h(tr('للأمان، لا يستقبل هذا الإصدار ملفات حقيقية ولا يخزنها أو يرسلها.', 'For safety this release accepts, stores and uploads no real files.'))}</p><div class="studio-doc-list">${sampleDocs.map(d => `<button type="button" class="studio-doc ${doc.id === d.id ? 'active' : ''}" data-doc="${d.id}"><span class="studio-doc-ic">${icon('file', 22)}</span><span><strong>${h(tr(d.ar, d.en))}</strong><small>${h(d.id)} · ${h(d.date)}</small></span>${icon('arrowRight', 15)}</button>`).join('')}</div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('استخراج قابل للمراجعة', 'Reviewable structured extraction'))}</span>${studioBadge('demo')}</div><h3>${h(tr(doc.ar, doc.en))}</h3><p class="studio-muted">${h(tr('المصدر', 'Source'))}: ${h(doc.source)} · ${h(doc.date)}</p><div class="studio-claims">${doc.lines.map(x => `<div class="studio-claim"><div><strong>${h(tr(x.ar, x.en))}</strong><small>${h(doc.id + ':' + x.id)}</small></div>${studioBadge(x.status === 'conflict' ? 'design' : 'demo')}</div>`).join('')}</div>${note(tr('قيد صريح', 'Explicit limitation'), tr('هذه حقول مجهزة مسبقًا ولا تثبت قدرة النظام على قراءة OCR أو PDF حقيقي.', 'These are prepared fixtures, not a verified OCR or real PDF extraction pipeline.'))}</section></div>`; }
+function studioMedications() { return `<section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('مقارنة مصادر الدواء', 'Medication source comparison'))}</span>${studioBadge('demo')}</div><h3>${h(tr('مصدران، معلومتان مختلفتان', 'Two sources, conflicting claims'))}</h3><p class="studio-muted">${h(tr('دواء وهمي «أ» مستخدم لتوضيح حفظ التعارض؛ لا جرعة سريرية ولا حساب تداخل دوائي.', 'Fictional medicine “A” illustrates provenance conflicts. No clinical dose or interaction calculation.'))}</p><div class="studio-comparison"><div class="comparison-side"><small>SOURCE 01 / DOC-S02:RX1</small><strong>${h(tr('دواء تجريبي أ', 'Fictional medicine A'))}</strong><span>${h(tr('قيمة مكتوبة: 1', 'Recorded value: 1'))}</span></div><div class="compare-vs">≠</div><div class="comparison-side conflict"><small>SOURCE 02 / DOC-S02:RX2</small><strong>${h(tr('دواء تجريبي أ', 'Fictional medicine A'))}</strong><span>${h(tr('قيمة مكتوبة: 2', 'Recorded value: 2'))}</span></div></div>${note(tr('نتيجة المراجعة', 'Review outcome'), tr('لا نختار القيمة الأحدث ولا نقترح تعديل الدواء؛ تُرفع المطابقة لطبيب أو صيدلي مخوّل.', 'No automatic choice or medication-change advice. A qualified clinician/pharmacist must reconcile sources.'), 'danger')}<div class="source-chips"><span>DOC-S02:RX1</span><span>DOC-S02:RX2</span><span>${h(tr('مراجعة بشرية مطلوبة', 'Human review required'))}</span></div></section>`; }
+function studioResults() { const vs = trendSamples; const values = vs.map((v, i) => `${65 + i * 120},${145 - (v.value - 12) * 72}`).join(' '); return `<div class="studio-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('اتجاه بيانات اصطناعية', 'Synthetic demonstration trend'))}</span>${studioBadge('demo')}</div><h3>${h(tr('سلسلة تعليمية بلا دلالة سريرية', 'Teaching series without clinical meaning'))}</h3><svg viewBox="0 0 480 225" class="studio-chart" role="img" aria-label="${h(tr('مخطط تجريبي لقيم مصطنعة عبر أربعة أشهر', 'Synthetic four-period example line chart'))}"><defs><linearGradient id="demoFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#81b3a1" stop-opacity=".30"/><stop offset="1" stop-color="#81b3a1" stop-opacity=".01"/></linearGradient></defs><path d="M40 48H452 M40 110H452 M40 173H452" stroke="currentColor" opacity=".12" stroke-dasharray="3 6"/><polyline points="${values}" fill="none" stroke="#327a61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${vs.map((v, i) => `<circle cx="${65 + i * 120}" cy="${145 - (v.value - 12) * 72}" r="5" fill="#327a61" stroke="#fff" stroke-width="2"/><text x="${65 + i * 120}" y="206" text-anchor="middle" font-size="12" fill="currentColor">${v.period}</text>`).join('')}</svg><div class="studio-number-row">${vs.map(v => `<div><strong>${v.value.toFixed(1)}</strong><small>${v.period}</small></div>`).join('')}</div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('حدود التفسير', 'Interpretation boundaries'))}</span></div><h3>${h(tr('اتجاه لا يساوي تشخيصًا', 'A trend is not a diagnosis'))}</h3><p>${h(tr('لا تقارن المنصة قياسات مختلفة الوحدات أو المصادر على أنها متجانسة. لا توجد هنا قواعد مخبرية أو تنبيهات مرضية أو تفسير خطر صحي.', 'Values from different units or provenance must not be merged. There are no laboratory reference ranges, disease alerts or clinical risk interpretation here.'))}</p><div class="source-chips"><span>DATA-DEMO-01</span><span>NO CLINICAL INFERENCE</span></div></section></div>`; }
+function studioVisits() { const txt = syntheticVisitBrief(state.locale, stage(), state.barrier); return `<div class="studio-split visits-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('موجز زيارة قابل للتصدير', 'Exportable visit brief'))}</span>${studioBadge('demo')}</div><h3>${h(tr('ملف واضح للطبيب وللشخص', 'A clear brief for clinician and person'))}</h3><p class="studio-muted">${h(tr('قائمة معلومات وأسئلة لا تشخيص ولا خطة علاج مولدة.', 'A list of facts and questions; not a diagnosis or generated treatment plan.'))}</p><div class="studio-report">${h(txt)}</div><div class="studio-report-actions"><button class="btn primary" data-export="brief" type="button">${icon('file', 17)}${h(tr('تنزيل النص الاصطناعي', 'Download synthetic .txt'))}</button></div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('مبدأ مشاركة واضح', 'Explicit sharing principle'))}</span></div><p>${h(tr('لا تُرسل بيانات إلى طبيب أو فرد أسرة تلقائيًا. في هذه النسخة، ينشأ التقرير في متصفحك من نصوص تجريبية ثابتة.', 'No automatic sharing with clinicians or family. In this release the document is created in your browser from fixed demonstration text.'))}</p><div class="source-chips"><span>DOC-S01:V3</span><span>DOC-S02:RX1</span><span>DOC-S02:RX2</span></div></section></div>`; }
+function studioScenario() { const o = simulateAdministrativeDelay(studioDays); return `<div class="studio-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('مخطط سيناريو تنسيقي', 'Administrative scenario planner'))}</span>${studioBadge('demo')}</div><h3>${h(tr('ماذا لو تأخرت خطوة إدارية؟', 'What if a coordination step takes longer?'))}</h3><p>${h(tr('غيّر التأخير لتفهم أثره الحسابي على الجدول الافتراضي؛ لا نتنبأ بعواقب مرضية أو نحدد مدى أمان التأخير.', 'Change a hypothetical administrative delay. This does not predict disease outcomes or determine whether a delay is medically safe.'))}</p><label class="studio-range-label" for="studio-delay">${h(tr('أيام تأخير افتراضية', 'Hypothetical delay days'))}: <strong>${studioDays}</strong></label><input id="studio-delay" class="studio-range" data-days type="range" min="0" max="30" step="1" value="${studioDays}"/><div class="range-labels"><span>0</span><span>15</span><span>30</span></div><div class="studio-number-row"><div><strong>${o.scenarioDuration}</strong><small>${h(tr('إجمالي أيام حسابية', 'Illustrative total days'))}</small></div><div><strong>${o.affectedSteps}</strong><small>${h(tr('خطوات قد تتأثر', 'Affected steps'))}</small></div></div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('تفاصيل السيناريو', 'Scenario constraints'))}</span></div><div class="scenario-flow"><span>${h(tr('قرار', 'Decision'))}</span>${icon('arrow', 15)}<span>${h(tr('ترتيب', 'Scheduling'))}</span>${icon('arrow', 15)}<span>${h(tr('حضور', 'Attendance'))}</span>${icon('arrow', 15)}<span>${h(tr('تقرير', 'Return'))}</span></div>${note(tr('ليست توصية صحية', 'Not medical advice'), tr('هذه محاكاة حسابية لمسار الخدمة فقط؛ التوقيت الطبي يحدده مقدم الرعاية، ولا توجد خدمة طوارئ أو مراقبة حقيقية.', 'Administrative arithmetic only. Clinical timing belongs to the provider. No emergency service or monitoring.'))}</section></div>`; }
+function studioGraph() { const g = mockGraph(); return `<div class="studio-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('خريطة علاقات صغيرة', 'Small typed relationship map'))}</span>${studioBadge('demo')}</div><div class="studio-graph"><div class="graph-center">${icon('user', 26)}<strong>PERSON-SYN-A</strong></div><div class="graph-leaves">${g.nodes.filter(n => n !== 'PERSON-SYN-A').map(n => `<button type="button" data-graph="${n}" class="graph-leaf ${studioGraphNode === n ? 'selected' : ''}">${icon(n.includes('DOC') ? 'file' : n.includes('PLAN') ? 'clipboard' : n.includes('TEAM') ? 'users' : 'network', 16)}${h(n)}</button>`).join('')}</div></div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('العلاقات الصريحة', 'Explicit references'))}</span></div><h3>${h(studioGraphNode)}</h3><div class="graph-relations">${g.edges.filter(e => e[0] === studioGraphNode || e[1] === studioGraphNode).map(e => `<p><strong>${h(e[0])}</strong> <span>${h(e[2])}</span> <strong>${h(e[1])}</strong></p>`).join('') || h(tr('لا توجد وصلة ضمن الرسم الصغير الحالي.', 'No direct link in this small example.'))}</div><p class="studio-muted">${h(tr('هذا رسم بيانات ثابت؛ لا توجد قاعدة رسوم معرفية متصلة أو استنتاج طبي آلي.', 'This is a static typed relation demo, not a connected graph database or medical inference engine.'))}</p></section></div>`; }
+function studioControl() { const selected = agentCatalog.find(a => a.id === studioAgent) || agentCatalog[0]; const shown = agentCatalog.filter(a => studioAgentFilter === 'all' || a.phase === studioAgentFilter); return `<div class="studio-split agent-split"><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('30 وظيفة ذكاء مصنفة', '30 classified intelligence capabilities'))}</span>${studioBadge('design')}</div><p class="studio-muted">${h(tr('الكتالوج تصميم قدرات، وليس 30 وكيلًا يعملون الآن. «محاكاة» تعني وظيفة نمطية ثابتة، لا نموذجًا متصلًا.', 'This is a capability catalogue, not 30 running AI agents. “Simulated” means deterministic example functionality, not a connected model.'))}</p><div class="studio-filter-bar">${[['all', tr('الكل', 'All')], ['demo', tr('محاكاة', 'Simulated')], ['design', tr('تصميم', 'Designed')], ['future', tr('مستقبلي', 'Future')], ['not-now', tr('غير متاح', 'Not now')]].map(([v, t]) => `<button type="button" data-agentfilter="${v}" class="studio-filter ${studioAgentFilter === v ? 'chosen' : ''}">${h(t)}</button>`).join('')}</div><div class="agent-list">${shown.map(a => `<button type="button" class="agent-item ${a.id === studioAgent ? 'selected' : ''}" data-agent="${a.id}"><small>${h(a.id)}</small><span><strong>${h(tr(a.ar, a.name))}</strong><em>${h(a.name)}</em></span>${studioBadge(a.phase)}</button>`).join('')}</div></section><section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('تفاصيل القدرة', 'Capability specification'))}</span>${studioBadge(selected.phase)}</div><div class="studio-agent-title"><small>${h(selected.id)}</small><h3>${h(tr(selected.ar, selected.name))}</h3><p>${h(selected.job)}</p></div><div class="studio-policy"><div><strong>${h(tr('القراءة', 'Read'))}</strong><span>${h(tr('بيانات اصطناعية ضمن الدور فقط', 'Synthetic, role-scoped fixtures only'))}</span></div><div><strong>${h(tr('الكتابة', 'Write'))}</strong><span>${h(tr('لا تعديلات سريرية أو إرسال خارجي', 'No clinical mutation or outbound messaging'))}</span></div><div><strong>${h(tr('التحقق', 'Review'))}</strong><span>${h(tr('الصلاحيات والمنطق الحتمي قبل كل انتقال', 'Explicit policy and deterministic guards'))}</span></div></div>${note(tr('ضبط الاستقلالية', 'Autonomy boundary'), tr('A0 تنظيم وA1 مسودة فقط. لا يوجد تشغيل وكيل على خادم، أو مفاتيح نماذج، أو مراقبة تعمل بالخلفية.', 'A0 organization and A1 drafts only. No live agent runtime, model keys or background monitoring.'))}</section></div>`; }
+function studioModels() { return `<section class="studio-panel"><div class="studio-panel-head"><span>${h(tr('AI Model Gateway / مواصفة', 'Model gateway / specification'))}</span>${studioBadge('design')}</div><div class="studio-gateway"><div>${icon('layers', 28)}<h3>${h(tr('بوابة مستقلة عن المزود', 'Provider-independent gateway'))}</h3><p>${h(tr('خطط توجيه وإصدارات وحدود تكلفة وسياسات مصادر. لا توجد نماذج متصلة بهذه النسخة.', 'Routing, versioning, cost policies and provenance are specified for future infrastructure. No providers are connected in this release.'))}</p></div><div class="gateway-state"><strong>0</strong><span>${h(tr('نماذج متصلة', 'Connected models'))}</span></div></div><div class="model-grid">${modelCatalog.map(m => `<div class="model-item"><small>${h(m.id)}</small><strong>${h(m.name)}</strong>${studioBadge(m.phase)}</div>`).join('')}</div></section>`; }
+function intelligence() { if (state.role === 'quality' && !['control', 'models'].includes(studioTab))
+    studioTab = 'control'; if (state.role === 'proxy' || state.role === 'research' || state.role === 'coordinator')
+    return note(tr('غير مسموح', 'Not permitted'), tr('هذه مساحة خاصة بالأدوار المصرح بها في المحاكاة.', 'This area is restricted to the permitted demonstration roles.'), 'danger'); const sections = { overview: studioOverview, companion: studioCompanion, documents: studioDocuments, medications: studioMedications, results: studioResults, visits: studioVisits, scenario: studioScenario, graph: studioGraph, control: studioControl, models: studioModels }; return `${heading(tr('ذكاء الرعاية', 'Care intelligence'), tr('ذاكرة موثقة ومساندة هادئة؛ اختر عمق المعلومات عند الحاجة. لا تستخدم هذا العرض لأي بيانات صحية حقيقية.', 'Grounded memory and quiet assistance with depth on demand. Never enter real health data here.'), 'PERSONAL HEALTH AI / SYNTHETIC')}${studioTabsUI()}<div class="studio-content">${sections[studioTab]()}</div>`; }
+function downloadSyntheticBrief() { const content = syntheticVisitBrief(state.locale, stage(), state.barrier); const f = new Blob([content], { type: 'text/plain;charset=utf-8' }); const u = URL.createObjectURL(f); const a = document.createElement('a'); a.href = u; a.download = 'FamilyCare_Synthetic_Visit_Brief.txt'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+function commandPalette() { const dest = NAV[state.role].filter(p => p !== 'lab'); return `<div class="command-backdrop" data-dismiss="1"><div class="command-dialog" role="dialog" aria-modal="true" aria-label="${h(tr('التنقل السريع', 'Quick navigation'))}"><div class="command-head">${icon('search', 21)}<strong>${h(tr('انتقل إلى مساحة', 'Jump to an area'))}</strong><button type="button" class="icon-btn" data-dismiss="1" aria-label="Close">${icon('x', 18)}</button></div><div class="command-options">${dest.map(p => `<button type="button" data-nav="${p}">${icon(pageLabels[p][2], 19)}<span>${h(tr(...pageLabels[p].slice(0, 2)))}</span>${icon('arrowRight', 15)}</button>`).join('')}</div><div class="command-foot">Esc · ${h(tr('إغلاق', 'Close'))}</div></div></div>`; }
+function layout(content) { return `<a href="#main" class="skip">${h(tr('تجاوز إلى المحتوى', 'Skip to content'))}</a><div class="app-shell">${side()}<div class="app-view">${header()}<main id="main" tabindex="-1" class="main-content">${content}<footer class="footer"><span>FAMILY CARE / V4.0 · SYNTHETIC INTELLIGENCE PREVIEW</span><span>${h(tr('لا تشخيص · لا مواعيد حقيقية · لا بيانات مرضى', 'No diagnosis · No real appointments · No patient data'))}</span></footer></main></div></div>${toast ? `<div class="toast ${toast.error ? 'is-error' : ''}" role="status" aria-live="polite">${icon(toast.error ? 'alert' : 'checkCircle', 19)}<span>${h(toast.text)}</span><button type="button" data-dismiss-toast="1" aria-label="Close">${icon('x', 16)}</button></div>` : ''}${commandOpen ? commandPalette() : ''}`; }
+function render() {
+    document.documentElement.lang = state.locale;
+    document.documentElement.dir = state.locale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dataset.theme = state.theme;
+    document.documentElement.style.fontSize = `${16 * state.fontSize}px`;
+    const blocked = !canView(state, state.page), p = blocked ? note(tr('لا يمكن عرض هذه المساحة', 'This area is not permitted'), tr('الدور التجريبي الحالي لا يملك صلاحية الاطلاع عليها.', 'Current demo role cannot view this screen.'), 'danger') :
+        state.role === 'proxy' && (state.page === 'today') ? proxyToday() : state.page === 'today' ? personToday() : state.page === 'story' ? healthStory() : state.page === 'plan' ? planPage() : state.page === 'team' ? careTeam() : state.page === 'privacy' ? privacyPage() : state.page === 'continuity' ? continuity() : state.page === 'journey' ? journey() : state.page === 'sources' ? sources() : state.page === 'audit' ? audit() : state.page === 'research' ? research() : state.page === 'intelligence' ? intelligence() : lab();
+    const root = $('#app');
+    if (root)
+        root.innerHTML = layout(p);
+    try {
+        sessionStorage.setItem(KEY, JSON.stringify(state));
+    }
+    catch { }
+}
+function announcement(text, error = false) { toast = { text, error }; render(); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => { toast = null; document.querySelector('.toast')?.remove(); }, 4200); }
+function run(action, payload = {}) { try {
+    state = act(state, action, payload);
+    if (action === 'role')
+        studioTab = state.role === 'quality' ? 'control' : 'overview';
+    commandOpen = false;
+    const msg = tr('حُفظ التغيير داخل المحاكاة، دون أي اتصال صحي حقيقي.', 'Saved in simulation; no real healthcare action.');
+    announcement(msg);
+    if (['page', 'role', 'scenario', 'reset'].includes(action))
+        window.scrollTo({ top: 0, behavior: 'instant' });
+}
+catch (e) {
+    const code = e.code || 'invalid_state';
+    const label = blockerLabels[code] || [code, code];
+    announcement(`${tr('لا يمكن تنفيذ الإجراء: ', 'Action blocked: ')}${tr(...label)}`, true);
+} }
+function clicked(event) {
+    const t = event.target;
+    const tab = t.closest('[data-studio]');
+    if (tab) {
+        const target = tab.dataset.studio;
+        if (state.role === 'quality' && !['control', 'models'].includes(target))
+            return;
+        studioTab = target;
+        render();
+        return;
+    }
+    const topic = t.closest('[data-topic]');
+    if (topic) {
+        studioTopic = topic.dataset.topic;
+        render();
+        return;
+    }
+    const doc = t.closest('[data-doc]');
+    if (doc) {
+        studioDoc = doc.dataset.doc || 'DOC-S01';
+        render();
+        return;
+    }
+    const ag = t.closest('[data-agent]');
+    if (ag) {
+        studioAgent = ag.dataset.agent || 'A01';
+        render();
+        return;
+    }
+    const af = t.closest('[data-agentfilter]');
+    if (af) {
+        studioAgentFilter = af.dataset.agentfilter || 'all';
+        const candidates = agentCatalog.filter(a => studioAgentFilter === 'all' || a.phase === studioAgentFilter);
+        studioAgent = candidates[0]?.id || 'A01';
+        render();
+        return;
+    }
+    const gr = t.closest('[data-graph]');
+    if (gr) {
+        studioGraphNode = gr.dataset.graph || 'PERSON-SYN-A';
+        render();
+        return;
+    }
+    const pr = t.closest('[data-pref]');
+    if (pr) {
+        studioPreference = pr.dataset.pref || 'concise';
+        render();
+        return;
+    }
+    if (t.closest('[data-export]')) {
+        downloadSyntheticBrief();
+        return;
+    }
+    if (t.closest('[data-dismiss-toast]')) {
+        toast = null;
+        document.querySelector('.toast')?.remove();
+        return;
+    }
+    if (t.closest('[data-dismiss]')) {
+        commandOpen = false;
+        render();
+        return;
+    }
+    if (t.closest('[data-command]')) {
+        commandOpen = true;
+        render();
+        return;
+    }
+    const scen = t.closest('[data-scenario]');
+    if (scen) {
+        run('scenario', { scenario: scen.dataset.scenario });
+        return;
+    }
+    const nav = t.closest('[data-nav]');
+    if (nav) {
+        run('page', { page: nav.dataset.nav });
+        return;
+    }
+    const btn = t.closest('[data-act]');
+    if (!btn)
+        return;
+    const a = btn.dataset.act;
+    if (a === 'goClinician') {
+        run('role', { role: 'clinician' });
+        return;
+    }
+    if (a === 'goJourney') {
+        run('role', { role: 'coordinator' });
+        return;
+    }
+    run(a);
+}
+document.addEventListener('click', clicked);
+document.addEventListener('input', e => { const n = e.target; if (n.matches('[data-days]')) {
+    studioDays = Number(n.value);
+    const cursor = window.scrollY;
+    render();
+    window.scrollTo(0, cursor);
+} });
+document.addEventListener('change', e => { const el = e.target; const r = el.closest('[data-role]'); if (r) {
+    run('role', { role: r.value });
+    return;
+} const b = el.closest('[data-barrier]'); if (b) {
+    run('reportBarrier', { barrier: b.value });
+    return;
+} });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    commandOpen = !commandOpen;
+    render();
+} if (e.key === 'Escape' && commandOpen) {
+    commandOpen = false;
+    render();
+} });
+render();
+
+</script></body>
+</html>
